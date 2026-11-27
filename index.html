@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Codificação de Linha</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --navy: #12355b;
+      --navy-dark: #0c243f;
+      --orange: #ff6a00;
+      --orange-bg: rgba(255, 106, 0, 0.12);
+      --yellow: #f2c200;
+      --yellow-text: #9a7400;
+      --yellow-bg: rgba(242, 194, 0, 0.16);
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.05);
+      --radius: 14px;
+    }
+
+    body.dark-mode {
+      --bg-page: #0b1120;
+      --bg-card: #1e293b;
+      --bg-subtle: #152033;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --yellow-text: #facc15;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Cabeçalho Institucional */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #ffffff;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 4px solid var(--orange);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--orange);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    /* Container Principal */
+    main {
+      max-width: 1200px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 16px;
+      border-radius: 2px;
+      background: var(--orange);
+      display: inline-block;
+    }
+
+    /* Controles Superiores */
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .bit-count-control {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+    }
+
+    .stepper button {
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      width: 36px;
+      height: 36px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .stepper button:hover {
+      background: rgba(255, 106, 0, 0.15);
+    }
+
+    .stepper span {
+      min-width: 42px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .btn {
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      padding: 0.55rem 0.95rem;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn:hover {
+      border-color: var(--orange);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #e55f00;
+      border-color: #e55f00;
+    }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: #ffffff;
+    }
+
+    /* Caixinhas de Bits */
+    .bits-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .bit-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .bit-index {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .bit-input {
+      width: 48px;
+      height: 52px;
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      border-radius: 10px;
+      border: 3px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      outline: none;
+      transition: transform 0.12s, box-shadow 0.15s, border-color 0.15s, background-color 0.15s;
+      caret-color: transparent;
+    }
+
+    .bit-input:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 3px rgba(18, 53, 91, 0.25);
+    }
+
+    body.dark-mode .bit-input:focus {
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22);
+    }
+
+    .bit-input.bit-1 {
+      border-color: var(--orange);
+      background: var(--orange-bg);
+      color: var(--orange);
+    }
+
+    .bit-input.bit-0 {
+      border-color: var(--yellow);
+      background: var(--yellow-bg);
+      color: var(--yellow-text);
+    }
+
+    /* Seletor de Codificação e Opções */
+    .encoding-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .encoding-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      padding: 0.7rem 1.2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 10px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--navy);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(18, 53, 91, 0.28);
+    }
+
+    body.dark-mode .tab-btn.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(255, 106, 0, 0.3);
+    }
+
+    .toggles-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--orange);
+      cursor: pointer;
+    }
+
+    /* Área do Gráfico MATLAB */
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .canvas-container {
+      position: relative;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 430px;
+      cursor: crosshair;
+    }
+
+    /* Tooltip flutuante ao passar o mouse */
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.95);
+      color: #ffffff;
+      padding: 0.65rem 0.85rem;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      border-left: 4px solid var(--orange);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      z-index: 10;
+      white-space: nowrap;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Contadores e Explicação */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 820px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .counters-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .counter-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.85rem 0.65rem;
+      text-align: center;
+    }
+
+    .counter-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .counter-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .c-one .counter-value { color: var(--orange); }
+    .c-zero .counter-value { color: var(--yellow-text); }
+    .c-trans .counter-value { color: var(--navy); }
+    body.dark-mode .c-trans .counter-value { color: #60a5fa; }
+
+    .explanation-text {
+      font-size: 1.02rem;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Tabela de Níveis */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 0.96rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border-color);
+      padding: 0.55rem 0.6rem;
+      min-width: 64px;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+      font-weight: 700;
+      min-width: 145px;
+      background: var(--bg-subtle);
+      position: sticky;
+      left: 0;
+      z-index: 1;
+    }
+
+    .pill-bit {
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+
+    .pill-1 {
+      background: var(--orange-bg);
+      color: var(--orange);
+      border: 1px solid var(--orange);
+    }
+
+    .pill-0 {
+      background: var(--yellow-bg);
+      color: var(--yellow-text);
+      border: 1px solid var(--yellow);
+    }
+
+    td.col-hover, th.col-hover {
+      background: rgba(255, 106, 0, 0.12) !important;
+    }
+
+    @media (max-width: 600px) {
+      .bit-input {
+        width: 42px;
+        height: 46px;
+        font-size: 1.2rem;
+      }
+      canvas {
+        height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">0|1</div>
+        <div>
+          <h1>Simulador de Codificação de Linha</h1>
+          <p>Visualização interativa de sinais digitais e transições</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-header" id="btnTema" title="Alternar tema claro/escuro">
+          🌙 Modo Escuro
+        </button>
+        <button type="button" class="btn btn-primary" id="btnExportar">
+          ⬇ Baixar PNG
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Painel de Entrada e Configuração -->
+    <section class="card">
+      <div class="controls-top">
+        <div class="bit-count-control">
+          <span>Quantidade de bits:</span>
+          <div class="stepper">
+            <button type="button" id="btnMenosBits" aria-label="Diminuir bits">−</button>
+            <span id="qtdBitsLabel">10</span>
+            <button type="button" id="btnMaisBits" aria-label="Aumentar bits">+</button>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button type="button" class="btn" id="btnAleatorio">🎲 Aleatório</button>
+          <button type="button" class="btn" id="btnLimpar">🧹 Limpar</button>
+          <button type="button" class="btn" id="btnExemplo">📌 Exemplo do trabalho</button>
+        </div>
+      </div>
+
+      <!-- Caixinhas individuais para cada bit -->
+      <div class="bits-wrapper" id="bitsContainer"></div>
+
+      <!-- Seletor de Codificação e Opções Visuais -->
+      <div class="encoding-bar">
+        <div class="encoding-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-code="NRZ">Unipolar NRZ</button>
+          <button type="button" class="tab-btn" data-code="MANCHESTER">Manchester</button>
+          <button type="button" class="tab-btn" data-code="AMI">AMI-Bipolar</button>
+        </div>
+
+        <div class="toggles-group">
+          <label class="toggle-label">
+            <input type="checkbox" id="chkGrade" checked />
+            Grade
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="chkLegenda" checked />
+            Legenda
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="chkNiveis" checked />
+            Níveis (+1, 0, −1)
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Painel do Gráfico Estilo MATLAB -->
+    <section class="card">
+      <div class="chart-header">
+        <div class="section-title" style="margin-bottom: 0;">Forma de Onda no Tempo</div>
+        <span style="font-size: 0.86rem; color: var(--text-muted);">
+          Passe o mouse sobre um bit para inspecionar níveis e transições
+        </span>
+      </div>
+      <div class="canvas-container" id="canvasWrapper">
+        <canvas id="signalCanvas"></canvas>
+        <div class="chart-tooltip" id="chartTooltip"></div>
+      </div>
+    </section>
+
+    <!-- Contadores e Explicação Dinâmica -->
+    <section class="info-grid">
+      <div class="card">
+        <div class="section-title">Estatísticas da Sequência</div>
+        <div class="counters-row">
+          <div class="counter-box c-one">
+            <div class="counter-value" id="countOnes">0</div>
+            <div class="counter-label">Bits 1 (Laranja)</div>
+          </div>
+          <div class="counter-box c-zero">
+            <div class="counter-value" id="countZeros">0</div>
+            <div class="counter-label">Bits 0 (Amarelo)</div>
+          </div>
+          <div class="counter-box c-trans">
+            <div class="counter-value" id="countTransitions">0</div>
+            <div class="counter-label">Transições</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Explicação da Codificação</div>
+        <p class="explanation-text" id="explanationText"></p>
+      </div>
+    </section>
+
+    <!-- Tabela de Níveis -->
+    <section class="card">
+      <div class="section-title">Tabela de Níveis</div>
+      <div class="table-scroll">
+        <table id="levelsTable"></table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // ESTADO GLOBAL DA APLICAÇÃO
+    // =========================================================================
+    const EXEMPLO_PADRAO = [0, 1, 1, 1, 1, 0, 1, 1, 0, 1];
+
+    const COR_BIT_1 = "#FF6A00";   // Laranja para bit 1
+    const COR_BIT_0 = "#F2C200";   // Amarelo para bit 0
+    const COR_FRONTEIRA = "#000000"; // Preto para degrau de fronteira no Manchester
+
+    const estado = {
+      bits: [...EXEMPLO_PADRAO],
+      codificacao: "NRZ", // "NRZ" | "MANCHESTER" | "AMI"
+      mostrarGrade: true,
+      mostrarLegenda: true,
+      mostrarNiveis: true,
+      bitHover: -1,
+      animProgresso: 1,
+      animId: null
+    };
+
+    const TEXTOS_EXPLICACAO = {
+      NRZ: "No Unipolar NRZ, o bit 0 permanece em 0 V e o bit 1 em +1 V durante todo o intervalo do bit. Cada trecho horizontal e cada degrau vertical recebem a cor do bit que inicia naquele ponto: laranja (#FF6A00) para 1 e amarelo (#F2C200) para 0.",
+      MANCHESTER: "No código Manchester, há sempre uma transição no meio de cada bit: o bit 0 desce de +1 V para −1 V (amarelo) e o bit 1 sobe de −1 V para +1 V (laranja). Quando dois bits iguais se seguem, surge um degrau vertical preto na fronteira entre eles, que não carrega informação.",
+      AMI: "No AMI-Bipolar, o bit 0 é representado pelo nível 0 V (amarelo), enquanto cada bit 1 alterna a polaridade entre +1 V e −1 V sem ser afetado pelos zeros. Todos os pulsos de bit 1 e seus degraus iniciais são coloridos em laranja, indicando o valor lógico do bit e não a polaridade elétrica."
+    };
+
+    const TITULOS_GRAFICO = {
+      NRZ: "Code UNIPOLAR NRZ",
+      MANCHESTER: "Code MANCHESTER NRZ",
+      AMI: "Code AMI NRZ"
+    };
+
+    // Referências do DOM
+    const bitsContainer = document.getElementById("bitsContainer");
+    const qtdBitsLabel = document.getElementById("qtdBitsLabel");
+    const canvas = document.getElementById("signalCanvas");
+    const ctx = canvas.getContext("2d");
+    const tooltip = document.getElementById("chartTooltip");
+    const levelsTable = document.getElementById("levelsTable");
+    const explanationText = document.getElementById("explanationText");
+
+    // =========================================================================
+    // 1. GERAÇÃO DOS NÍVEIS LÓGICOS POR CODIFICAÇÃO
+    // =========================================================================
+    function gerarNiveis(bits, codificacao) {
+      if (codificacao === "NRZ") {
+        // Bit 0 -> 0; Bit 1 -> +1
+        return bits.map(b => (b === 1 ? 1 : 0));
+      }
+
+      if (codificacao === "MANCHESTER") {
+        // Bit 0 -> [+1, -1]; Bit 1 -> [-1, +1]
+        return bits.map(b => (b === 0 ? [1, -1] : [-1, 1]));
+      }
+
+      if (codificacao === "AMI") {
+        // Bit 0 -> 0; Bit 1 -> alterna +1, -1, +1...
+        let polaridade = 1;
+        return bits.map(b => {
+          if (b === 0) return 0;
+          const nivelAtual = polaridade;
+          polaridade *= -1;
+          return nivelAtual;
+        });
+      }
+
+      return [];
+    }
+
+    // =========================================================================
+    // 2. APLICAÇÃO DAS REGRAS DE COR E CONSTRUÇÃO DOS SEGMENTOS DO SINAL
+    // =========================================================================
+    function gerarSegmentosColoridos(bits, niveis, codificacao) {
+      const segmentos = [];
+      let transicoes = 0;
+
+      if (codificacao === "NRZ" || codificacao === "AMI") {
+        for (let i = 0; i < bits.length; i++) {
+          const bit = bits[i];
+          const nivel = niveis[i];
+          const corBit = bit === 1 ? COR_BIT_1 : COR_BIT_0;
+
+          // Degrau vertical na fronteira x = i (cor do bit que COMEÇA nele)
+          if (i > 0 && niveis[i] !== niveis[i - 1]) {
+            segmentos.push({
+              x1: i,
+              y1: niveis[i - 1],
+              x2: i,
+              y2: nivel,
+              cor: corBit,
+              tipo: "degrau",
+              bitIndex: i
+            });
+            transicoes++;
+          }
+
+          // Trecho horizontal do bit no intervalo [i, i + 1]
+          segmentos.push({
+            x1: i,
+            y1: nivel,
+            x2: i + 1,
+            y2: nivel,
+            cor: corBit,
+            tipo: "horizontal",
+            bitIndex: i
+          });
+        }
+      } else if (codificacao === "MANCHESTER") {
+        for (let i = 0; i < bits.length; i++) {
+          const bit = bits[i];
+          const [n1, n2] = niveis[i];
+          const corBit = bit === 1 ? COR_BIT_1 : COR_BIT_0;
+
+          // Degrau vertical PRETO na fronteira x = i quando o nível muda entre bits
+          if (i > 0) {
+            const nivelFimAnterior = niveis[i - 1][1];
+            if (nivelFimAnterior !== n1) {
+              segmentos.push({
+                x1: i,
+                y1: nivelFimAnterior,
+                x2: i,
+                y2: n1,
+                cor: COR_FRONTEIRA,
+                tipo: "fronteira",
+                bitIndex: i
+              });
+              transicoes++;
+            }
+          }
+
+          // 1ª metade do bit: [i, i + 0.5]
+          segmentos.push({
+            x1: i,
+            y1: n1,
+            x2: i + 0.5,
+            y2: n1,
+            cor: corBit,
+            tipo: "horizontal",
+            bitIndex: i
+          });
+
+          // Degrau vertical no MEIO do bit: x = i + 0.5 (cor do próprio bit)
+          segmentos.push({
+            x1: i + 0.5,
+            y1: n1,
+            x2: i + 0.5,
+            y2: n2,
+            cor: corBit,
+            tipo: "meio",
+            bitIndex: i
+          });
+          transicoes++;
+
+          // 2ª metade do bit: [i + 0.5, i + 1]
+          segmentos.push({
+            x1: i + 0.5,
+            y1: n2,
+            x2: i + 1,
+            y2: n2,
+            cor: corBit,
+            tipo: "horizontal",
+            bitIndex: i
+          });
+        }
+      }
+
+      return { segmentos, transicoes };
+    }
+
+    // =========================================================================
+    // 3. DESENHO DO GRÁFICO ESTILO MATLAB (TELA E EXPORTAÇÃO PNG)
+    // =========================================================================
+    function formatarNumero(v) {
+      if (v === 0) return "0";
+      const texto = Number.isInteger(v) ? String(Math.abs(v)) : String(Math.abs(v));
+      return v < 0 ? "−" + texto : texto;
+    }
+
+    function obterGeometriaPlot(largura, altura) {
+      const margem = { top: 68, right: 32, bottom: 66, left: 64 };
+      const plotW = largura - margem.left - margem.right;
+      const plotH = altura - margem.top - margem.bottom;
+      const n = estado.bits.length;
+
+      const mapX = x => margem.left + (x / n) * plotW;
+      const mapY = y => margem.top + ((1.5 - y) / 3.0) * plotH;
+
+      return { margem, plotW, plotH, n, mapX, mapY };
+    }
+
+    function desenharGrafico(targetCtx, largura, altura, progresso = 1) {
+      const { margem, plotW, plotH, n, mapX, mapY } = obterGeometriaPlot(largura, altura);
+      const niveis = gerarNiveis(estado.bits, estado.codificacao);
+      const { segmentos } = gerarSegmentosColoridos(estado.bits, niveis, estado.codificacao);
+
+      // Fundo branco limpo (estilo figura MATLAB)
+      targetCtx.clearRect(0, 0, largura, altura);
+      targetCtx.fillStyle = "#FFFFFF";
+      targetCtx.fillRect(0, 0, largura, altura);
+
+      // Destaque da coluna do bit sob o mouse (apenas na visualização interativa)
+      if (progresso === 1 && estado.bitHover >= 0 && estado.bitHover < n) {
+        const bx = mapX(estado.bitHover);
+        const bw = plotW / n;
+        const bitVal = estado.bits[estado.bitHover];
+        targetCtx.fillStyle = bitVal === 1 ? "rgba(255, 106, 0, 0.09)" : "rgba(242, 194, 0, 0.14)";
+        targetCtx.fillRect(bx, margem.top, bw, plotH);
+      }
+
+      // Título no topo estilo MATLAB
+      targetCtx.fillStyle = "#0F172A";
+      targetCtx.font = "700 18px system-ui, -apple-system, sans-serif";
+      targetCtx.textAlign = "center";
+      targetCtx.textBaseline = "middle";
+      targetCtx.fillText(TITULOS_GRAFICO[estado.codificacao], margem.left + plotW / 2, 22);
+
+      // Legenda no topo
+      if (estado.mostrarLegenda) {
+        desenharLegenda(targetCtx, margem.left + plotW / 2, 46);
+      }
+
+      // Grade tracejada
+      const yTicks = [-1.5, -1, -0.5, 0, 0.5, 1, 1.5];
+      if (estado.mostrarGrade) {
+        targetCtx.save();
+        targetCtx.strokeStyle = "#CBD5E1";
+        targetCtx.lineWidth = 1;
+        targetCtx.setLineDash([4, 4]);
+
+        // Linhas horizontais
+        yTicks.forEach(yv => {
+          const py = Math.round(mapY(yv)) + 0.5;
+          targetCtx.beginPath();
+          targetCtx.moveTo(margem.left, py);
+          targetCtx.lineTo(margem.left + plotW, py);
+          targetCtx.stroke();
+        });
+
+        // Linhas verticais (0 até N)
+        for (let i = 0; i <= n; i++) {
+          const px = Math.round(mapX(i)) + 0.5;
+          targetCtx.beginPath();
+          targetCtx.moveTo(px, margem.top);
+          targetCtx.lineTo(px, margem.top + plotH);
+          targetCtx.stroke();
+        }
+        targetCtx.restore();
+      }
+
+      // Linha de referência sutil no nível 0 V
+      targetCtx.save();
+      targetCtx.strokeStyle = "#94A3B8";
+      targetCtx.lineWidth = 1;
+      const yZero = Math.round(mapY(0)) + 0.5;
+      targetCtx.beginPath();
+      targetCtx.moveTo(margem.left, yZero);
+      targetCtx.lineTo(margem.left + plotW, yZero);
+      targetCtx.stroke();
+      targetCtx.restore();
+
+      // Moldura fechada estilo MATLAB e marcas dos eixos (ticks)
+      targetCtx.save();
+      targetCtx.strokeStyle = "#1E293B";
+      targetCtx.lineWidth = 1.4;
+      targetCtx.strokeRect(margem.left, margem.top, plotW, plotH);
+
+      targetCtx.fillStyle = "#1E293B";
+      targetCtx.font = "600 13px system-ui, -apple-system, sans-serif";
+
+      // Ticks e rótulos do eixo Y
+      targetCtx.textAlign = "right";
+      targetCtx.textBaseline = "middle";
+      yTicks.forEach(yv => {
+        const py = mapY(yv);
+        // Marca interna esquerda e direita
+        targetCtx.beginPath();
+        targetCtx.moveTo(margem.left, py);
+        targetCtx.lineTo(margem.left + 6, py);
+        targetCtx.moveTo(margem.left + plotW, py);
+        targetCtx.lineTo(margem.left + plotW - 6, py);
+        targetCtx.stroke();
+
+        targetCtx.fillText(formatarNumero(yv), margem.left - 10, py);
+      });
+
+      // Ticks e rótulos inteiros do eixo X (0 até N)
+      targetCtx.textAlign = "center";
+      targetCtx.textBaseline = "top";
+      for (let i = 0; i <= n; i++) {
+        const px = mapX(i);
+        targetCtx.beginPath();
+        targetCtx.moveTo(px, margem.top + plotH);
+        targetCtx.lineTo(px, margem.top + plotH - 6);
+        targetCtx.moveTo(px, margem.top);
+        targetCtx.lineTo(px, margem.top + 6);
+        targetCtx.stroke();
+
+        targetCtx.fillText(String(i), px, margem.top + plotH + 8);
+      }
+      targetCtx.restore();
+
+      // Rótulos dos bits centralizados abaixo do eixo X (x = 0.5, 1.5, ...)
+      targetCtx.save();
+      targetCtx.font = "800 16px system-ui, -apple-system, sans-serif";
+      targetCtx.textAlign = "center";
+      targetCtx.textBaseline = "top";
+      for (let i = 0; i < n; i++) {
+        const bit = estado.bits[i];
+        const cx = mapX(i + 0.5);
+        const cy = margem.top + plotH + 31;
+        const textoBit = String(bit);
+
+        if (bit === 1) {
+          targetCtx.fillStyle = COR_BIT_1;
+          targetCtx.fillText(textoBit, cx, cy);
+        } else {
+          // Contorno sutil para garantir contraste máximo do amarelo #F2C200
+          targetCtx.lineWidth = 2.5;
+          targetCtx.strokeStyle = "rgba(15, 23, 42, 0.32)";
+          targetCtx.strokeText(textoBit, cx, cy);
+          targetCtx.fillStyle = COR_BIT_0;
+          targetCtx.fillText(textoBit, cx, cy);
+        }
+      }
+      targetCtx.restore();
+
+      // Desenho da forma de onda (com animação suave de traçado)
+      desenharOndaAnimada(targetCtx, segmentos, mapX, mapY, progresso);
+
+      // Rótulos de níveis (+1, 0, −1) sobre os trechos
+      if (estado.mostrarNiveis) {
+        desenharRotulosNiveis(targetCtx, niveis, mapX, mapY);
+      }
+    }
+
+    function desenharLegenda(targetCtx, centroX, posY) {
+      const itens = [
+        { label: "Codificação 1", cor: COR_BIT_1 },
+        { label: "Codificação 0", cor: COR_BIT_0 }
+      ];
+      if (estado.codificacao === "MANCHESTER") {
+        itens.push({ label: "Fronteira", cor: COR_FRONTEIRA });
+      }
+
+      targetCtx.save();
+      targetCtx.font = "600 13px system-ui, -apple-system, sans-serif";
+      targetCtx.textBaseline = "middle";
+      targetCtx.textAlign = "left";
+
+      const amostraW = 22;
+      const gapItem = 22;
+      const gapTexto = 7;
+
+      const larguras = itens.map(it => amostraW + gapTexto + targetCtx.measureText(it.label).width);
+      const larguraTotal = larguras.reduce((acc, w) => acc + w, 0) + gapItem * (itens.length - 1);
+
+      let cursorX = centroX - larguraTotal / 2;
+
+      itens.forEach((it, idx) => {
+        // Traço colorido da legenda
+        targetCtx.strokeStyle = it.cor;
+        targetCtx.lineWidth = 4;
+        targetCtx.beginPath();
+        targetCtx.moveTo(cursorX, posY);
+        targetCtx.lineTo(cursorX + amostraW, posY);
+        targetCtx.stroke();
+
+        // Texto da legenda
+        targetCtx.fillStyle = "#1E293B";
+        targetCtx.fillText(it.label, cursorX + amostraW + gapTexto, posY);
+
+        cursorX += larguras[idx] + gapItem;
+      });
+
+      targetCtx.restore();
+    }
+
+    function desenharOndaAnimada(targetCtx, segmentos, mapX, mapY, progresso) {
+      // Calcula o comprimento total em pixels para animar o traçado continuamente
+      const segsPx = segmentos.map(seg => {
+        const px1 = mapX(seg.x1);
+        const py1 = mapY(seg.y1);
+        const px2 = mapX(seg.x2);
+        const py2 = mapY(seg.y2);
+        const len = Math.hypot(px2 - px1, py2 - py1);
+        return { ...seg, px1, py1, px2, py2, len };
+      });
+
+      const comprimentoTotal = segsPx.reduce((acc, s) => acc + s.len, 0);
+      const limite = comprimentoTotal * Math.min(Math.max(progresso, 0), 1);
+
+      let acumulado = 0;
+
+      targetCtx.save();
+      targetCtx.lineJoin = "miter";
+
+      for (let i = 0; i < segsPx.length; i++) {
+        if (acumulado >= limite) break;
+
+        const seg = segsPx[i];
+        const restante = limite - acumulado;
+        const fracao = seg.len > 0 ? Math.min(1, restante / seg.len) : 1;
+
+        const fimX = seg.px1 + (seg.px2 - seg.px1) * fracao;
+        const fimY = seg.py1 + (seg.py2 - seg.py1) * fracao;
+
+        const destacado = progresso === 1 && seg.bitIndex === estado.bitHover && seg.tipo !== "fronteira";
+        const espessura = destacado ? 5.5 : 4;
+
+        // Usa 'square' apenas em segmentos horizontais para fechar cantos retos sem vazar cor nas pontas verticais
+        targetCtx.lineCap = seg.tipo === "horizontal" ? "square" : "butt";
+        targetCtx.strokeStyle = seg.cor;
+        targetCtx.lineWidth = espessura;
+
+        targetCtx.beginPath();
+        targetCtx.moveTo(seg.px1, seg.py1);
+        targetCtx.lineTo(fimX, fimY);
+        targetCtx.stroke();
+
+        acumulado += seg.len;
+      }
+
+      targetCtx.restore();
+    }
+
+    function desenharRotulosNiveis(targetCtx, niveis, mapX, mapY) {
+      targetCtx.save();
+      targetCtx.font = "700 12px system-ui, -apple-system, sans-serif";
+      targetCtx.textAlign = "center";
+
+      for (let i = 0; i < estado.bits.length; i++) {
+        const bit = estado.bits[i];
+        const corTexto = bit === 1 ? "#C2410C" : "#854D0E";
+        targetCtx.fillStyle = corTexto;
+
+        if (estado.codificacao === "MANCHESTER") {
+          const [n1, n2] = niveis[i];
+          const rotulo1 = n1 > 0 ? "+1" : "−1";
+          const rotulo2 = n2 > 0 ? "+1" : "−1";
+          targetCtx.textBaseline = n1 > 0 ? "bottom" : "top";
+          targetCtx.fillText(rotulo1, mapX(i + 0.25), mapY(n1) + (n1 > 0 ? -7 : 7));
+
+          targetCtx.textBaseline = n2 > 0 ? "bottom" : "top";
+          targetCtx.fillText(rotulo2, mapX(i + 0.75), mapY(n2) + (n2 > 0 ? -7 : 7));
+        } else {
+          const nv = niveis[i];
+          const rotulo = nv > 0 ? "+1" : nv < 0 ? "−1" : "0";
+          targetCtx.textBaseline = nv < 0 ? "top" : "bottom";
+          targetCtx.fillText(rotulo, mapX(i + 0.5), mapY(nv) + (nv < 0 ? 7 : -7));
+        }
+      }
+
+      targetCtx.restore();
+    }
+
+    // =========================================================================
+    // 4. ANIMAÇÃO SUAVE (~400 ms) E RESPONSIVIDADE DO CANVAS
+    // =========================================================================
+    function redimensionarCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function iniciarAnimacaoOnda() {
+      if (estado.animId) {
+        cancelAnimationFrame(estado.animId);
+      }
+
+      const duracaoMs = 400;
+      const inicio = performance.now();
+
+      function quadro(agora) {
+        const t = Math.min((agora - inicio) / duracaoMs, 1);
+        // Curva suave ease-out cúbica
+        estado.animProgresso = 1 - Math.pow(1 - t, 3);
+
+        const rect = canvas.getBoundingClientRect();
+        desenharGrafico(ctx, rect.width, rect.height, estado.animProgresso);
+
+        if (t < 1) {
+          estado.animId = requestAnimationFrame(quadro);
+        } else {
+          estado.animId = null;
+          estado.animProgresso = 1;
+        }
+      }
+
+      estado.animId = requestAnimationFrame(quadro);
+    }
+
+    function renderizarEstatico() {
+      const rect = canvas.getBoundingClientRect();
+      desenharGrafico(ctx, rect.width, rect.height, 1);
+    }
+
+    // =========================================================================
+    // 5. ATUALIZAÇÃO DA INTERFACE (CAIXINHAS, CONTADORES, TABELA E EXPLICAÇÃO)
+    // =========================================================================
+    function renderizarCaixinhasBits() {
+      qtdBitsLabel.textContent = estado.bits.length;
+      bitsContainer.innerHTML = "";
+
+      estado.bits.forEach((bit, idx) => {
+        const cell = document.createElement("div");
+        cell.className = "bit-cell";
+
+        const label = document.createElement("span");
+        label.className = "bit-index";
+        label.textContent = `b${idx + 1}`;
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.inputMode = "numeric";
+        input.maxLength = 1;
+        input.value = String(bit);
+        input.className = `bit-input ${bit === 1 ? "bit-1" : "bit-0"}`;
+        input.setAttribute("aria-label", `Bit ${idx + 1}`);
+        input.dataset.index = idx;
+
+        // Ao focar, seleciona o conteúdo
+        input.addEventListener("focus", () => input.select());
+
+        // Aceita apenas 0 ou 1 e avança automaticamente para o próximo campo
+        input.addEventListener("keydown", e => {
+          if (e.key === "0" || e.key === "1") {
+            e.preventDefault();
+            const novoValor = Number(e.key);
+            estado.bits[idx] = novoValor;
+            input.value = e.key;
+            input.className = `bit-input ${novoValor === 1 ? "bit-1" : "bit-0"}`;
+            atualizarTudo(true);
+
+            const proximo = bitsContainer.querySelector(`input[data-index="${idx + 1}"]`);
+            if (proximo) proximo.focus();
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            const proximo = bitsContainer.querySelector(`input[data-index="${idx + 1}"]`);
+            if (proximo) proximo.focus();
+          } else if (e.key === "ArrowLeft" || e.key === "Backspace") {
+            e.preventDefault();
+            const anterior = bitsContainer.querySelector(`input[data-index="${idx - 1}"]`);
+            if (anterior) anterior.focus();
+          } else if (!["Tab", "Shift"].includes(e.key)) {
+            e.preventDefault();
+          }
+        });
+
+        // Permite colar uma sequência binária inteira (ex: 0111101101)
+        input.addEventListener("paste", e => {
+          e.preventDefault();
+          const texto = (e.clipboardData || window.clipboardData).getData("text").replace(/[^01]/g, "");
+          if (!texto) return;
+          for (let k = 0; k < texto.length && idx + k < estado.bits.length; k++) {
+            estado.bits[idx + k] = Number(texto[k]);
+          }
+          renderizarCaixinhasBits();
+          atualizarTudo(true);
+        });
+
+        cell.appendChild(label);
+        cell.appendChild(input);
+        bitsContainer.appendChild(cell);
+      });
+    }
+
+    function atualizarTabelaEContadores() {
+      const niveis = gerarNiveis(estado.bits, estado.codificacao);
+      const { transicoes } = gerarSegmentosColoridos(estado.bits, niveis, estado.codificacao);
+
+      // Atualiza contadores
+      const qtdUns = estado.bits.filter(b => b === 1).length;
+      const qtdZeros = estado.bits.length - qtdUns;
+
+      document.getElementById("countOnes").textContent = qtdUns;
+      document.getElementById("countZeros").textContent = qtdZeros;
+      document.getElementById("countTransitions").textContent = transicoes;
+
+      // Atualiza painel de explicação
+      explanationText.textContent = TEXTOS_EXPLICACAO[estado.codificacao];
+
+      // Constrói a Tabela de Níveis
+      let html = "<thead><tr><th>Posição (x)</th>";
+      estado.bits.forEach((_, i) => {
+        html += `<th data-col="${i}">Bit ${i + 1} <small>(${i}–${i + 1})</small></th>`;
+      });
+      html += "</tr></thead><tbody>";
+
+      // Linha dos Bits
+      html += "<tr><td>Sequência de Bits</td>";
+      estado.bits.forEach((b, i) => {
+        html += `<td data-col="${i}"><span class="pill-bit ${b === 1 ? "pill-1" : "pill-0"}">${b}</span></td>`;
+      });
+      html += "</tr>";
+
+      // Linha dos Níveis Resultantes
+      html += "<tr><td>Nível do Sinal</td>";
+      niveis.forEach((nv, i) => {
+        let textoNivel = "";
+        if (estado.codificacao === "MANCHESTER") {
+          const n1 = nv[0] > 0 ? "+1" : "−1";
+          const n2 = nv[1] > 0 ? "+1" : "−1";
+          textoNivel = `${n1} / ${n2}`;
+        } else {
+          textoNivel = nv > 0 ? "+1" : nv < 0 ? "−1" : "0";
+        }
+        html += `<td data-col="${i}"><strong>${textoNivel}</strong></td>`;
+      });
+      html += "</tr></tbody>";
+
+      levelsTable.innerHTML = html;
+
+      // Sincroniza hover da tabela com destaque no gráfico
+      levelsTable.querySelectorAll("[data-col]").forEach(el => {
+        el.addEventListener("mouseenter", () => {
+          estado.bitHover = Number(el.dataset.col);
+          destacarColunaTabela(estado.bitHover);
+          renderizarEstatico();
+        });
+        el.addEventListener("mouseleave", () => {
+          estado.bitHover = -1;
+          destacarColunaTabela(-1);
+          renderizarEstatico();
+        });
+      });
+    }
+
+    function destacarColunaTabela(colIndex) {
+      levelsTable.querySelectorAll("[data-col]").forEach(el => {
+        el.classList.toggle("col-hover", Number(el.dataset.col) === colIndex);
+      });
+    }
+
+    function atualizarTudo(comAnimacao = true) {
+      atualizarTabelaEContadores();
+      if (comAnimacao) {
+        iniciarAnimacaoOnda();
+      } else {
+        renderizarEstatico();
+      }
+    }
+
+    // =========================================================================
+    // 6. INTERAÇÃO DO MOUSE SOBRE O GRÁFICO (TOOLTIP E DESTAQUE)
+    // =========================================================================
+    canvas.addEventListener("mousemove", e => {
+      const rect = canvas.getBoundingClientRect();
+      const mouseX = e.clientX - rect.left;
+      const mouseY = e.clientY - rect.top;
+      const { margem, plotW, plotH, n } = obterGeometriaPlot(rect.width, rect.height);
+
+      if (
+        mouseX >= margem.left &&
+        mouseX <= margem.left + plotW &&
+        mouseY >= margem.top &&
+        mouseY <= margem.top + plotH
+      ) {
+        const idx = Math.min(n - 1, Math.max(0, Math.floor(((mouseX - margem.left) / plotW) * n)));
+        const bit = estado.bits[idx];
+        const niveis = gerarNiveis(estado.bits, estado.codificacao);
+
+        let descNivel = "";
+        if (estado.codificacao === "MANCHESTER") {
+          const [n1, n2] = niveis[idx];
+          descNivel = `${n1 > 0 ? "+1 V" : "−1 V"} (1ª metade) → ${n2 > 0 ? "+1 V" : "−1 V"} (2ª metade)`;
+        } else {
+          const nv = niveis[idx];
+          descNivel = nv > 0 ? "+1 V" : nv < 0 ? "−1 V" : "0 V";
+        }
+
+        tooltip.style.borderLeftColor = bit === 1 ? COR_BIT_1 : COR_BIT_0;
+        tooltip.innerHTML = `
+          <div><strong>Bit #${idx + 1}</strong> (intervalo ${idx} a ${idx + 1})</div>
+          <div>Valor: <strong>${bit}</strong> (${bit === 1 ? "Laranja" : "Amarelo"})</div>
+          <div>Nível: <strong>${descNivel}</strong></div>
+        `;
+
+        // Posiciona o tooltip sem ultrapassar a borda direita do canvas
+        const tipW = tooltip.offsetWidth || 210;
+        const posX = mouseX + 14 + tipW > rect.width ? mouseX - tipW - 14 : mouseX + 14;
+        const posY = Math.max(10, mouseY - 36);
+
+        tooltip.style.left = `${posX}px`;
+        tooltip.style.top = `${posY}px`;
+        tooltip.classList.add("visible");
+
+        if (estado.bitHover !== idx) {
+          estado.bitHover = idx;
+          destacarColunaTabela(idx);
+          renderizarEstatico();
+        }
+      } else {
+        ocultarHoverGrafico();
+      }
+    });
+
+    canvas.addEventListener("mouseleave", ocultarHoverGrafico);
+
+    function ocultarHoverGrafico() {
+      tooltip.classList.remove("visible");
+      if (estado.bitHover !== -1) {
+        estado.bitHover = -1;
+        destacarColunaTabela(-1);
+        renderizarEstatico();
+      }
+    }
+
+    // =========================================================================
+    // 7. EXPORTAÇÃO EM ALTA RESOLUÇÃO (PNG COM FUNDO BRANCO)
+    // =========================================================================
+    function exportarPNG() {
+      const exportCanvas = document.createElement("canvas");
+      const larguraExport = 1600;
+      const alturaExport = 820;
+      exportCanvas.width = larguraExport;
+      exportCanvas.height = alturaExport;
+
+      const exportCtx = exportCanvas.getContext("2d");
+      const hoverAnterior = estado.bitHover;
+      estado.bitHover = -1;
+
+      desenharGrafico(exportCtx, larguraExport, alturaExport, 1);
+
+      estado.bitHover = hoverAnterior;
+
+      const link = document.createElement("a");
+      link.download = `simulador-${estado.codificacao.toLowerCase()}.png`;
+      link.href = exportCanvas.toDataURL("image/png");
+      link.click();
+    }
+
+    // =========================================================================
+    // 8. EVENTOS DOS BOTÕES, ABAS E OPÇÕES
+    // =========================================================================
+    document.getElementById("btnMenosBits").addEventListener("click", () => {
+      if (estado.bits.length > 4) {
+        estado.bits.pop();
+        renderizarCaixinhasBits();
+        atualizarTudo(true);
+      }
+    });
+
+    document.getElementById("btnMaisBits").addEventListener("click", () => {
+      if (estado.bits.length < 16) {
+        estado.bits.push(0);
+        renderizarCaixinhasBits();
+        atualizarTudo(true);
+      }
+    });
+
+    document.getElementById("btnAleatorio").addEventListener("click", () => {
+      estado.bits = estado.bits.map(() => (Math.random() < 0.5 ? 0 : 1));
+      renderizarCaixinhasBits();
+      atualizarTudo(true);
+    });
+
+    document.getElementById("btnLimpar").addEventListener("click", () => {
+      estado.bits = estado.bits.map(() => 0);
+      renderizarCaixinhasBits();
+      atualizarTudo(true);
+    });
+
+    document.getElementById("btnExemplo").addEventListener("click", () => {
+      estado.bits = [...EXEMPLO_PADRAO];
+      renderizarCaixinhasBits();
+      atualizarTudo(true);
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        estado.codificacao = btn.dataset.code;
+        atualizarTudo(true);
+      });
+    });
+
+    document.getElementById("chkGrade").addEventListener("change", e => {
+      estado.mostrarGrade = e.target.checked;
+      renderizarEstatico();
+    });
+
+    document.getElementById("chkLegenda").addEventListener("change", e => {
+      estado.mostrarLegenda = e.target.checked;
+      renderizarEstatico();
+    });
+
+    document.getElementById("chkNiveis").addEventListener("change", e => {
+      estado.mostrarNiveis = e.target.checked;
+      renderizarEstatico();
+    });
+
+    document.getElementById("btnExportar").addEventListener("click", exportarPNG);
+
+    document.getElementById("btnTema").addEventListener("click", e => {
+      const escuro = document.body.classList.toggle("dark-mode");
+      e.currentTarget.textContent = escuro ? "☀️ Modo Claro" : "🌙 Modo Escuro";
+    });
+
+    window.addEventListener("resize", () => {
+      redimensionarCanvas();
+      renderizarEstatico();
+    });
+
+    // =========================================================================
+    // INICIALIZAÇÃO
+    // =========================================================================
+    redimensionarCanvas();
+    renderizarCaixinhasBits();
+    atualizarTudo(true);
+  </script>
+</body>
+</html>
