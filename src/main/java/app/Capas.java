@@ -3,6 +3,9 @@ package app;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.image.PixelWriter;
+import javafx.scene.image.WritableImage;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
 import java.io.File;
@@ -73,9 +76,41 @@ public final class Capas {
             img = null;
         }
         if (img == null || img.isError()) {
-            img = new Image(Capas.class.getResource(PADRAO).toString());
+            img = imagemPadrao();
         }
         return img;
+    }
+
+    private static Image padraoGerada;
+
+    /**
+     * Imagem usada quando o jogo não tem capa. Tenta /fxml/capa_padrao.png; se esse arquivo
+     * não existir no projeto (ou estiver corrompido), gera uma imagem roxa no código,
+     * para o programa nunca travar por falta de imagem.
+     */
+    private static Image imagemPadrao() {
+        try {
+            URL r = Capas.class.getResource(PADRAO);
+            if (r != null) {
+                Image p = new Image(r.toString());
+                if (!p.isError()) return p;
+            }
+        } catch (Exception ignorado) {
+            // cai para a imagem gerada abaixo
+        }
+        if (padraoGerada == null) {
+            int w = 300, h = 400;
+            WritableImage gerada = new WritableImage(w, h);
+            PixelWriter pw = gerada.getPixelWriter();
+            Color topo = Color.web("#1E1B4B");
+            Color base = Color.web("#4C1D95");
+            for (int y = 0; y < h; y++) {
+                Color cor = topo.interpolate(base, (double) y / (h - 1));
+                for (int x = 0; x < w; x++) pw.setColor(x, y, cor);
+            }
+            padraoGerada = gerada;
+        }
+        return padraoGerada;
     }
 
     /** Copia o arquivo escolhido para a pasta capas/ e devolve só o nome salvo. */
