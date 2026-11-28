@@ -25,6 +25,7 @@
       <Button fx:id="btnReviews" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irMinhasReviews" styleClass="nav-btn" text="📝  Minhas reviews" />
       <Button fx:id="btnAvaliacoes" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irMinhasAvaliacoes" styleClass="nav-btn" text="★  Minhas avaliações" />
       <Button fx:id="btnCadastrar" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irCadastrarJogo" styleClass="nav-btn nav-btn-active" text="➕  Cadastrar jogo" />
+      <Button fx:id="btnUsuarios" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irUsuarios" styleClass="nav-btn" text="👥  Usuários" />
       <Region VBox.vgrow="ALWAYS" />
       <Button fx:id="btnSair" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#sair" styleClass="nav-btn nav-btn-exit" text="🚪  Sair" />
     </VBox>

@@ -1,7 +1,5 @@
 package app.controller;
 
-public package app.controller;
-
 import app.Navegador;
 import app.Sessao;
 import app.Ui;
@@ -43,7 +41,6 @@ public class UsuariosController extends TelaBase {
     public void initialize() {
         if (!prepararTela()) return;
 
-        // Bloqueio extra: se não for ADMIN, redireciona para o catálogo
         if (!Sessao.getUsuario().isAdmin()) {
             Navegador.ir("Catalogo");
             return;
@@ -52,10 +49,8 @@ public class UsuariosController extends TelaBase {
         configurarColunas();
         carregarUsuarios();
 
-        // Filtro em tempo real ao digitar na busca
         txtBusca.textProperty().addListener((obs, antigo, novo) -> filtrar(novo));
 
-        // Atualiza o painel inferior ao selecionar uma linha na tabela
         tbUsuarios.getSelectionModel().selectedItemProperty().addListener((obs, antigo, selecionado) -> {
             if (selecionado != null) {
                 lblDetalheNome.setText("#" + selecionado.getId() + " — " + selecionado.getNomeCompleto() + " (@" + selecionado.getNick() + ")");
@@ -108,6 +103,4 @@ public class UsuariosController extends TelaBase {
         tbUsuarios.setItems(dados);
         lblTotalUsuarios.setText(lista.size() + (lista.size() == 1 ? " usuário" : " usuários"));
     }
-} {
-    
 }
