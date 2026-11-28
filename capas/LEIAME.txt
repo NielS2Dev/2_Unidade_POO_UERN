@@ -1,0 +1,10 @@
+Pasta das capas dos jogos.
+
+O banco guarda apenas o NOME do arquivo (coluna JOGO.capa). Coloque aqui as imagens com esses nomes:
+
+  fh4.png, ds3.png, gtav.png, witcher3.png, minecraft.png,
+  eldenring.png, rdr2.png, gow.png, cs2.png, hollowknight.png
+
+Se um arquivo não existir, o programa mostra a imagem padrão (sem erro).
+Ao cadastrar um jogo pela tela "Cadastrar jogo", a capa escolhida é copiada para esta pasta.
+Formatos aceitos: png, jpg, jpeg, gif, bmp.
