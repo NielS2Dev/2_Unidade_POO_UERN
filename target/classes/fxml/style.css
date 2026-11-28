@@ -1,0 +1,842 @@
+/* NGameCritics - paleta: navy #1E1B4B | indigo #6366F1 | violeta #8B5CF6 | fundo #F4F3FF */
+.root { -fx-font-family: "Segoe UI", "System"; -fx-font-size: 14px; }
+
+.splash-root, .auth-bg { -fx-background-color: linear-gradient(to bottom right, #1E1B4B, #4C1D95); }
+.logo-box { -fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 28; }
+.logo-text { -fx-text-fill: white; -fx-font-size: 40px; -fx-font-weight: bold; }
+.splash-title { -fx-text-fill: white; -fx-font-size: 36px; -fx-font-weight: bold; }
+.splash-sub { -fx-text-fill: #E0E7FF; -fx-font-size: 15px; }
+
+.auth-card { -fx-background-color: white; -fx-background-radius: 28; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 40, 0.2, 0, 14); }
+.auth-left { -fx-background-color: linear-gradient(to bottom right, #6366F1, #8B5CF6); -fx-background-radius: 28 0 0 28; }
+.auth-right { -fx-background-color: white; -fx-background-radius: 0 28 28 0; }
+.auth-left-title { -fx-text-fill: white; -fx-font-size: 30px; -fx-font-weight: bold; }
+.auth-left-sub { -fx-text-fill: #EEF2FF; -fx-font-size: 14px; -fx-text-alignment: center; }
+.badge-circle { -fx-background-color: rgba(255,255,255,0.25); -fx-background-radius: 40; }
+.h1 { -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1F2937; }
+.muted { -fx-text-fill: #6B7280; }
+.field-label { -fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: #111827; }
+.link { -fx-text-fill: #6366F1; -fx-font-weight: bold; -fx-underline: false; -fx-padding: 0; }
+.link:hover { -fx-underline: true; }
+.error-label { -fx-text-fill: #EF4444; -fx-font-size: 12px; }
+
+.text-field, .password-field, .text-area, .combo-box-base {
+  -fx-background-color: #F3F4F6; -fx-background-radius: 14; -fx-border-color: #E5E7EB; -fx-border-radius: 14; -fx-padding: 9 14;
+}
+.text-area .content { -fx-background-color: transparent; -fx-background-radius: 14; }
+.text-area { -fx-padding: 2; }
+.combo-box-base { -fx-padding: 3 6; }
+.text-field:focused, .password-field:focused, .text-area:focused { -fx-border-color: #6366F1; }
+
+.btn-primary { -fx-background-color: linear-gradient(to right, #6366F1, #8B5CF6); -fx-text-fill: white; -fx-font-weight: bold;
+  -fx-background-radius: 14; -fx-padding: 12 24; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(99,102,241,0.45), 14, 0.1, 0, 5); }
+.btn-primary:hover { -fx-opacity: 0.92; }
+.btn-outline { -fx-background-color: white; -fx-border-color: #6366F1; -fx-border-radius: 14; -fx-background-radius: 14; -fx-text-fill: #6366F1; -fx-font-weight: bold; -fx-padding: 10 20; -fx-cursor: hand; }
+.btn-danger { -fx-background-color: #FEE2E2; -fx-text-fill: #B91C1C; -fx-font-weight: bold; -fx-background-radius: 12; -fx-padding: 7 16; -fx-cursor: hand; }
+.btn-soft { -fx-background-color: #E0E7FF; -fx-text-fill: #4338CA; -fx-font-weight: bold; -fx-background-radius: 12; -fx-padding: 7 16; -fx-cursor: hand; }
+
+.sidebar { -fx-background-color: #1E1B4B; }
+.sidebar-logo { -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; }
+.nav-btn { -fx-background-color: transparent; -fx-text-fill: #C7D2FE; -fx-background-radius: 14; -fx-padding: 12 16; -fx-cursor: hand; -fx-font-size: 14px; }
+.nav-btn:hover { -fx-background-color: rgba(255,255,255,0.08); }
+.nav-btn-active { -fx-background-color: linear-gradient(to right, #6366F1, #8B5CF6); -fx-text-fill: white; -fx-font-weight: bold; }
+.nav-btn-active:hover { -fx-background-color: linear-gradient(to right, #6366F1, #8B5CF6); }
+
+.topbar { -fx-background-color: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2); }
+.topbar-title { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #111827; }
+.avatar { -fx-background-color: linear-gradient(to bottom right, #6366F1, #8B5CF6); -fx-background-radius: 30; }
+.avatar-text { -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 16px; }
+
+.content { -fx-background-color: #F4F3FF; }
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: transparent; }
+.scroll-pane { -fx-padding: 0; -fx-background-insets: 0; }
+
+.game-card { -fx-background-color: white; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(99,102,241,0.18), 14, 0.1, 0, 4); -fx-cursor: hand; }
+.game-cover { -fx-background-color: linear-gradient(to bottom right, #C7D2FE, #DDD6FE); -fx-background-radius: 20 20 0 0; }
+.game-title { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #111827; }
+.game-meta { -fx-text-fill: #6B7280; -fx-font-size: 12px; }
+.game-price { -fx-text-fill: #6366F1; -fx-font-weight: bold; -fx-font-size: 15px; }
+.game-rating { -fx-text-fill: #F59E0B; -fx-font-weight: bold; }
+.badge-promo { -fx-background-color: #EF4444; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 4 10; }
+
+.panel { -fx-background-color: white; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(99,102,241,0.12), 12, 0.1, 0, 3); }
+.section-title { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1E1B4B; }
+.review-card { -fx-background-color: #F9FAFB; -fx-background-radius: 16; -fx-border-color: #E5E7EB; -fx-border-radius: 16; }
+.comment-box { -fx-background-color: #EEF2FF; -fx-background-radius: 12; }
+.check-box .box { -fx-background-radius: 6; -fx-border-radius: 6; }
+.check-box:selected .mark { -fx-background-color: white; }
+.check-box:selected .box { -fx-background-color: #6366F1; -fx-border-color: #6366F1; }
+
+.table-view { -fx-background-color: white; -fx-background-radius: 16; -fx-border-color: #E5E7EB; -fx-border-radius: 16; }
+.table-view .column-header-background { -fx-background-radius: 16 16 0 0; }
+.table-view .column-header, .table-view .filler { -fx-background-color: #EEF2FF; -fx-text-fill: #4338CA; -fx-font-weight: bold; }
+.table-row-cell:selected { -fx-background-color: #E0E7FF; }
+.table-row-cell:selected .text { -fx-fill: #1E1B4B; }
+
+
+/* ================= TELA DE LOGIN (DARK / PLAY NEXA STYLE) ================= */
+.login-root {
+    -fx-background-color: #111215;
+}
+
+.login-left {
+    -fx-background-color: #111215;
+    -fx-border-color: #1f2229;
+    -fx-border-width: 0 1 0 0;
+}
+
+.login-brand {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.login-h1 {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.login-subtitle {
+    -fx-text-fill: #8c929e;
+    -fx-font-size: 12.5px;
+    -fx-line-spacing: 2px;
+}
+
+.login-label {
+    -fx-text-fill: #d1d5db;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* Sobrescreve o .text-field global apenas dentro do login */
+.login-root .login-input {
+    -fx-background-color: #222631;
+    -fx-text-fill: #ffffff;
+    -fx-prompt-text-fill: #6b7280;
+    -fx-background-radius: 7px;
+    -fx-border-color: #2f3543;
+    -fx-border-radius: 7px;
+    -fx-border-width: 1px;
+    -fx-padding: 10px 12px;
+    -fx-font-size: 13px;
+}
+
+.login-root .login-input:focused {
+    -fx-border-color: #ff6b4a;
+    -fx-background-color: #262b38;
+}
+
+/* Checkbox isolado do .check-box global */
+.login-root .login-checkbox {
+    -fx-text-fill: #d1d5db;
+    -fx-font-size: 12px;
+}
+
+.login-root .login-checkbox .box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-pref-width: 14px;
+    -fx-pref-height: 14px;
+}
+
+.login-root .login-checkbox:selected .box {
+    -fx-background-color: #ff6b4a;
+    -fx-border-color: #ff6b4a;
+}
+
+.login-root .login-checkbox:selected .mark {
+    -fx-background-color: #ffffff;
+}
+
+.login-link {
+    -fx-text-fill: #ff6b4a;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.login-link:hover {
+    -fx-text-fill: #ff8569;
+    -fx-underline: true;
+}
+
+.login-error {
+    -fx-text-fill: #ff5252;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.login-btn {
+    -fx-background-color: #ff6b4a;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7px;
+    -fx-padding: 11px 16px;
+    -fx-cursor: hand;
+}
+
+.login-btn:hover {
+    -fx-background-color: #ff7c5e;
+}
+
+.login-btn:pressed {
+    -fx-background-color: #e85a3a;
+}
+
+.login-muted {
+    -fx-text-fill: #8c929e;
+    -fx-font-size: 12px;
+}
+
+.login-badge {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 11px;
+}
+
+/* Painel Direito */
+.login-right {
+    -fx-background-color: linear-gradient(to bottom right, #3a2352, #231938, #141321);
+}
+
+.login-feature-icon {
+    -fx-background-color: rgba(255, 107, 74, 0.16);
+    -fx-text-fill: #ff6b4a;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-min-width: 28px;
+    -fx-min-height: 28px;
+    -fx-max-width: 28px;
+    -fx-max-height: 28px;
+    -fx-background-radius: 6px;
+}
+
+.login-feature-text {
+    -fx-text-fill: #e5e7eb;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+}
+
+.login-quote-card {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-width: 1px;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-padding: 16px 20px;
+}
+
+.login-quote-text {
+    -fx-text-fill: #d1d5db;
+    -fx-font-size: 12.5px;
+    -fx-font-style: italic;
+}
+
+.login-quote-author {
+    -fx-text-fill: #8c929e;
+    -fx-font-size: 11.5px;
+}
+
+/* Painel Direito com Imagem */
+.login-right {
+    -fx-background-image: url("banner.png"); /* Troque pelo nome exato do seu arquivo */
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+
+/* Camada escura por cima da imagem para dar leitura aos textos */
+.login-overlay {
+    -fx-background-color: linear-gradient(to top, rgba(17, 18, 21, 0.92) 0%, rgba(25, 20, 40, 0.55) 100%);
+}
+
+
+/* ... TODO O SEU CSS ANTERIOR FICA INTACTO ACIMA ... */
+
+/* Camada escura por cima da imagem para dar leitura aos textos */
+.login-overlay {
+    -fx-background-color: linear-gradient(to top, rgba(17, 18, 21, 0.92) 0%, rgba(25, 20, 40, 0.55) 100%);
+}
+
+/* ================= TELA DE CADASTRO (DARK PURPLE GLASS) ================= */
+.cadastro-root {
+    /* TROQUE "fundo-cadastro.png" PELO NOME DA SUA IMAGEM NA MESMA PASTA DO CSS */
+    -fx-background-image: url("fundo-cadastro.png");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+    -fx-background-color: #0e0c18;
+}
+
+.cadastro-overlay {
+    -fx-background-color: linear-gradient(to right, rgba(13, 11, 24, 0.72), rgba(13, 11, 24, 0.85));
+}
+
+.cad-brand-white {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.cad-brand-purple {
+    -fx-text-fill: #8b5cf6;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.cad-left-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.cad-left-sub {
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 13px;
+}
+
+.cad-tag-icon {
+    -fx-text-fill: #8b5cf6;
+    -fx-font-size: 13px;
+}
+
+.cad-tag-text {
+    -fx-text-fill: #a78bfa;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.cad-card {
+    -fx-background-color: rgba(18, 17, 29, 0.86);
+    -fx-border-color: rgba(139, 92, 246, 0.28);
+    -fx-border-width: 1px;
+    -fx-background-radius: 16px;
+    -fx-border-radius: 16px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.65), 35, 0.2, 0, 12);
+}
+
+.cad-header-icon {
+    -fx-text-fill: #8b5cf6;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.cad-h1 {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.cad-subtitle {
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 12px;
+}
+
+.cad-label {
+    -fx-text-fill: #e5e7eb;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.cadastro-root .cad-input {
+    -fx-background-color: rgba(31, 30, 46, 0.9);
+    -fx-text-fill: #ffffff;
+    -fx-prompt-text-fill: #6b7280;
+    -fx-background-radius: 8px;
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 9px 13px;
+    -fx-font-size: 13px;
+}
+
+.cadastro-root .cad-input:focused {
+    -fx-border-color: #8b5cf6;
+    -fx-background-color: rgba(38, 36, 56, 0.95);
+}
+
+.cad-btn-upload {
+    -fx-background-color: rgba(139, 92, 246, 0.14);
+    -fx-border-color: rgba(139, 92, 246, 0.35);
+    -fx-border-width: 1px;
+    -fx-text-fill: #e5e7eb;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-padding: 8px 14px;
+    -fx-cursor: hand;
+}
+
+.cad-btn-upload:hover {
+    -fx-background-color: rgba(139, 92, 246, 0.25);
+    -fx-border-color: #8b5cf6;
+}
+
+.cad-btn-primary {
+    -fx-background-color: linear-gradient(to right, #7c3aed, #8b5cf6);
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-padding: 12px 20px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(124, 58, 237, 0.45), 16, 0.15, 0, 4);
+}
+
+.cad-btn-primary:hover {
+    -fx-background-color: linear-gradient(to right, #8b5cf6, #9333ea);
+}
+
+.cad-btn-primary:pressed {
+    -fx-background-color: #6d28d9;
+}
+
+.cad-error {
+    -fx-text-fill: #f87171;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.cad-muted {
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 12px;
+}
+
+.cad-muted-small {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 11px;
+}
+
+.cad-separator *.line {
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-border-width: 1 0 0 0;
+}
+
+.cad-link {
+    -fx-text-fill: #8b5cf6;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.cad-link:hover {
+    -fx-text-fill: #a78bfa;
+    -fx-underline: true;
+}
+
+
+/* ================= TELAS INTERNAS (DARK PURPLE GLASS) ================= */
+.app-root {
+    /* TROQUE "fundo-cadastro.png" PELO NOME DA SUA IMAGEM DE FUNDO NA PASTA DO CSS */
+    -fx-background-image: url("fundo-cadastro.png");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+    -fx-background-color: #0d0b18;
+}
+
+.app-overlay {
+    -fx-background-color: rgba(13, 11, 24, 0.84);
+}
+
+/* Menu Lateral (Sidebar) */
+.app-root .sidebar {
+    -fx-background-color: rgba(16, 14, 28, 0.94);
+    -fx-border-color: rgba(139, 92, 246, 0.22);
+    -fx-border-width: 0 1 0 0;
+}
+
+.app-root .brand-white {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.app-root .brand-purple {
+    -fx-text-fill: #8b5cf6;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.app-root .nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #9ca3af;
+    -fx-background-radius: 10px;
+    -fx-padding: 12px 16px;
+    -fx-cursor: hand;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+}
+
+.app-root .nav-btn:hover {
+    -fx-background-color: rgba(139, 92, 246, 0.14);
+    -fx-text-fill: #ffffff;
+}
+
+.app-root .nav-btn-active {
+    -fx-background-color: linear-gradient(to right, #7c3aed, #8b5cf6);
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(124, 58, 237, 0.45), 14, 0.15, 0, 3);
+}
+
+.app-root .nav-btn-active:hover {
+    -fx-background-color: linear-gradient(to right, #8b5cf6, #9333ea);
+}
+
+.app-root .nav-btn-exit:hover {
+    -fx-background-color: rgba(239, 68, 68, 0.16);
+    -fx-text-fill: #f87171;
+}
+
+/* Barra Superior (Topbar) */
+.app-root .topbar {
+    -fx-background-color: rgba(18, 17, 29, 0.78);
+    -fx-border-color: rgba(139, 92, 246, 0.18);
+    -fx-border-width: 0 0 1 0;
+}
+
+.app-root .topbar-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.app-root .avatar {
+    -fx-background-color: linear-gradient(to bottom right, #7c3aed, #8b5cf6);
+    -fx-background-radius: 30px;
+    -fx-effect: dropshadow(gaussian, rgba(139, 92, 246, 0.45), 10, 0.2, 0, 2);
+}
+
+.app-root .avatar-text {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+}
+
+/* Área de Conteúdo e Tipografia */
+.app-root .content {
+    -fx-background-color: transparent;
+}
+
+.app-root .h1 {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.app-root .section-title {
+    -fx-text-fill: #e5e7eb;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.app-root .field-label {
+    -fx-text-fill: #e5e7eb;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.app-root .muted {
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 12px;
+}
+
+.app-root .error-label {
+    -fx-text-fill: #f87171;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* Painéis Translúcidos (Glass) */
+.app-root .panel {
+    -fx-background-color: rgba(18, 17, 29, 0.85);
+    -fx-border-color: rgba(139, 92, 246, 0.25);
+    -fx-border-width: 1px;
+    -fx-background-radius: 16px;
+    -fx-border-radius: 16px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 25, 0.15, 0, 8);
+}
+
+/* Inputs, TextArea e ComboBox Escuros */
+.app-root .text-field,
+.app-root .password-field,
+.app-root .text-area,
+.app-root .combo-box-base {
+    -fx-background-color: rgba(31, 30, 46, 0.9);
+    -fx-text-fill: #ffffff;
+    -fx-prompt-text-fill: #6b7280;
+    -fx-background-radius: 10px;
+    -fx-border-color: rgba(139, 92, 246, 0.25);
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-padding: 9px 14px;
+}
+
+.app-root .text-area .content {
+    -fx-background-color: transparent;
+}
+
+.app-root .text-field:focused,
+.app-root .password-field:focused,
+.app-root .text-area:focused,
+.app-root .combo-box-base:focused {
+    -fx-border-color: #8b5cf6;
+    -fx-background-color: rgba(38, 36, 56, 0.95);
+}
+
+.app-root .combo-box .list-cell {
+    -fx-text-fill: #e5e7eb;
+    -fx-background-color: transparent;
+}
+
+.app-root .combo-box-popup .list-view {
+    -fx-background-color: #181726;
+    -fx-border-color: rgba(139, 92, 246, 0.35);
+}
+
+.app-root .combo-box-popup .list-view .list-cell:hover,
+.app-root .combo-box-popup .list-view .list-cell:selected {
+    -fx-background-color: #7c3aed;
+    -fx-text-fill: #ffffff;
+}
+
+/* Checkboxes */
+.app-root .check-box {
+    -fx-text-fill: #e5e7eb;
+    -fx-font-size: 13px;
+}
+
+.app-root .check-box .box {
+    -fx-background-color: rgba(31, 30, 46, 0.95);
+    -fx-border-color: rgba(139, 92, 246, 0.45);
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+}
+
+.app-root .check-box:selected .box {
+    -fx-background-color: #8b5cf6;
+    -fx-border-color: #8b5cf6;
+}
+
+.app-root .check-box:selected .mark {
+    -fx-background-color: #ffffff;
+}
+
+/* Botões */
+.app-root .btn-primary {
+    -fx-background-color: linear-gradient(to right, #7c3aed, #8b5cf6);
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-padding: 10px 20px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(124, 58, 237, 0.45), 14, 0.15, 0, 4);
+}
+
+.app-root .btn-primary:hover {
+    -fx-background-color: linear-gradient(to right, #8b5cf6, #9333ea);
+}
+
+.app-root .btn-outline {
+    -fx-background-color: rgba(139, 92, 246, 0.14);
+    -fx-border-color: rgba(139, 92, 246, 0.4);
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-text-fill: #e5e7eb;
+    -fx-font-weight: bold;
+    -fx-padding: 9px 18px;
+    -fx-cursor: hand;
+}
+
+.app-root .btn-outline:hover {
+    -fx-background-color: rgba(139, 92, 246, 0.26);
+    -fx-border-color: #8b5cf6;
+}
+
+.app-root .btn-soft {
+    -fx-background-color: rgba(139, 92, 246, 0.22);
+    -fx-border-color: rgba(139, 92, 246, 0.4);
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-text-fill: #c4b5fd;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 18px;
+    -fx-cursor: hand;
+}
+
+.app-root .btn-soft:hover {
+    -fx-background-color: rgba(139, 92, 246, 0.35);
+    -fx-text-fill: #ffffff;
+}
+
+.app-root .btn-danger {
+    -fx-background-color: rgba(239, 68, 68, 0.18);
+    -fx-border-color: rgba(239, 68, 68, 0.4);
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-text-fill: #f87171;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 18px;
+    -fx-cursor: hand;
+}
+
+.app-root .btn-danger:hover {
+    -fx-background-color: rgba(239, 68, 68, 0.3);
+    -fx-text-fill: #ffffff;
+}
+
+/* Cards de Jogos (Gerados pelo CatalogoController) */
+.app-root .game-card {
+    -fx-background-color: rgba(20, 19, 34, 0.88);
+    -fx-border-color: rgba(139, 92, 246, 0.26);
+    -fx-border-width: 1px;
+    -fx-background-radius: 16px;
+    -fx-border-radius: 16px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 18, 0.15, 0, 6);
+    -fx-cursor: hand;
+}
+
+.app-root .game-card:hover {
+    -fx-border-color: #8b5cf6;
+    -fx-background-color: rgba(28, 26, 46, 0.94);
+}
+
+.app-root .game-cover {
+    -fx-background-color: linear-gradient(to bottom right, #2e1065, #1e1b4b);
+    -fx-background-radius: 16px 16px 0 0;
+}
+
+.app-root .game-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.app-root .game-meta {
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 12px;
+}
+
+.app-root .game-price {
+    -fx-text-fill: #a78bfa;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+}
+
+.app-root .game-rating {
+    -fx-text-fill: #fbbf24;
+    -fx-font-weight: bold;
+}
+
+.app-root .badge-promo {
+    -fx-background-color: #ef4444;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 4px 10px;
+}
+
+/* Reviews e Comentários (DetalheJogoController) */
+.app-root .review-card {
+    -fx-background-color: rgba(24, 22, 38, 0.88);
+    -fx-background-radius: 14px;
+    -fx-border-color: rgba(139, 92, 246, 0.22);
+    -fx-border-radius: 14px;
+}
+
+.app-root .comment-box {
+    -fx-background-color: rgba(139, 92, 246, 0.12);
+    -fx-background-radius: 10px;
+}
+
+/* Slider de Nota (DetalheJogo) */
+.app-root .slider .track {
+    -fx-background-color: rgba(31, 30, 46, 0.95);
+}
+
+.app-root .slider .thumb {
+    -fx-background-color: #8b5cf6;
+}
+
+.app-root .slider .axis {
+    -fx-tick-label-fill: #9ca3af;
+}
+
+/* Tabelas Escuras (MinhasAvaliacoes e MinhasReviews) */
+.app-root .table-view {
+    -fx-background-color: rgba(18, 17, 29, 0.86);
+    -fx-background-radius: 14px;
+    -fx-border-color: rgba(139, 92, 246, 0.25);
+    -fx-border-radius: 14px;
+}
+
+.app-root .table-view .column-header-background {
+    -fx-background-color: rgba(31, 29, 48, 0.95);
+    -fx-background-radius: 14px 14px 0 0;
+}
+
+.app-root .table-view .column-header,
+.app-root .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: rgba(139, 92, 246, 0.15);
+    -fx-border-width: 0 0 1 0;
+}
+
+.app-root .table-view .column-header .label {
+    -fx-text-fill: #c4b5fd;
+    -fx-font-weight: bold;
+}
+
+.app-root .table-row-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: rgba(255, 255, 255, 0.05);
+    -fx-border-width: 0 0 1 0;
+}
+
+.app-root .table-row-cell:odd {
+    -fx-background-color: rgba(255, 255, 255, 0.02);
+}
+
+.app-root .table-row-cell .text {
+    -fx-fill: #e5e7eb;
+}
+
+.app-root .table-row-cell:selected {
+    -fx-background-color: rgba(139, 92, 246, 0.28);
+}
+
+.app-root .table-row-cell:selected .text {
+    -fx-fill: #ffffff;
+}
+
+.app-root .table-view .placeholder .label {
+    -fx-text-fill: #6b7280;
+}
+
+/* Barra de Rolagem (ScrollBar) Escura */
+.app-root .scroll-bar:vertical,
+.app-root .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.app-root .scroll-bar .thumb {
+    -fx-background-color: rgba(139, 92, 246, 0.35);
+    -fx-background-radius: 8px;
+}
+
+.app-root .scroll-bar .thumb:hover {
+    -fx-background-color: rgba(139, 92, 246, 0.65);
+}
+
+.app-root .scroll-bar .increment-button,
+.app-root .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}

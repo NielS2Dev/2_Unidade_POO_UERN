@@ -7,17 +7,14 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 /** Acesso à tabela USUARIO. */
 public class UsuarioDAO {
 
     private static final String COLUNAS = "idUsuario, email, senha, nivelAcesso, nomeCompleto, nick";
 
-    /**
-     * Login por e-mail OU nick. A senha é comparada exatamente como está no banco
-     * (texto puro) e a comparação é feita em Java, para diferenciar maiúsculas de minúsculas.
-     * Retorna null se não houver correspondência.
-     */
     public Usuario autenticar(String login, String senha) throws SQLException {
         String sql = "SELECT " + COLUNAS + " FROM USUARIO WHERE email = ? OR nick = ?";
         try (Connection c = Conexao.obter(); PreparedStatement ps = c.prepareStatement(sql)) {
@@ -33,6 +30,20 @@ public class UsuarioDAO {
         return null;
     }
 
+    /** Lista todos os usuários cadastrados (uso exclusivo da tela ADMIN). */
+    public List<Usuario> listarTodos() throws SQLException {
+        List<Usuario> lista = new ArrayList<>();
+        String sql = "SELECT " + COLUNAS + " FROM USUARIO ORDER BY idUsuario";
+        try (Connection c = Conexao.obter();
+             PreparedStatement ps = c.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                lista.add(mapear(rs));
+            }
+        }
+        return lista;
+    }
+
     public boolean existeEmail(String email) throws SQLException {
         return existe("SELECT 1 FROM USUARIO WHERE email = ?", email);
     }
@@ -45,7 +56,6 @@ public class UsuarioDAO {
         return existe("SELECT 1 FROM USUARIO WHERE nomeCompleto = ?", nome);
     }
 
-    /** Insere um novo usuário com nível USER (padrão do banco) e devolve o id gerado. */
     public int inserir(Usuario u) throws SQLException {
         String sql = "INSERT INTO USUARIO (email, senha, nivelAcesso, nomeCompleto, nick) VALUES (?, ?, 'USER', ?, ?)";
         try (Connection c = Conexao.obter();

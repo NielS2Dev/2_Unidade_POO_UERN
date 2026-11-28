@@ -8,17 +8,13 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
-/**
- * Parte comum das telas com barra lateral (Catálogo, Detalhe, Cadastrar jogo,
- * Minhas reviews e Minhas avaliações): navegação, cabeçalho com o usuário e
- * visibilidade do botão "Cadastrar jogo" (só ADMIN).
- */
 public abstract class TelaBase {
 
     @FXML protected Label lblNick;
     @FXML protected Label lblNivel;
     @FXML protected Label lblInicial;
     @FXML protected Button btnCadastrar;
+    @FXML protected Button btnUsuarios;
 
     /** Preenche o cabeçalho. Retorna false (e volta ao Login) se não houver usuário logado. */
     protected boolean prepararTela() {
@@ -28,11 +24,18 @@ public abstract class TelaBase {
             return false;
         }
         lblNick.setText(u.getNick());
-        lblNivel.setText(u.getNivelExibicao());                  // ADM ou Membro
+        lblNivel.setText(u.getNivelExibicao());
         String nick = u.getNick();
         lblInicial.setText(nick == null || nick.isEmpty() ? "?" : nick.substring(0, 1).toUpperCase());
-        btnCadastrar.setVisible(u.isAdmin());
-        btnCadastrar.setManaged(u.isAdmin());
+
+        boolean admin = u.isAdmin();
+        btnCadastrar.setVisible(admin);
+        btnCadastrar.setManaged(admin);
+
+        if (btnUsuarios != null) {
+            btnUsuarios.setVisible(admin);
+            btnUsuarios.setManaged(admin);
+        }
         return true;
     }
 
@@ -44,6 +47,11 @@ public abstract class TelaBase {
     @FXML protected void irCadastrarJogo() {
         Usuario u = Sessao.getUsuario();
         if (u != null && u.isAdmin()) Navegador.ir("CadastrarJogo");
+    }
+
+    @FXML protected void irUsuarios() {
+        Usuario u = Sessao.getUsuario();
+        if (u != null && u.isAdmin()) Navegador.ir("Usuarios");
     }
 
     @FXML protected void sair() {
