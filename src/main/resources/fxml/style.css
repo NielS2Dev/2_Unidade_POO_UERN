@@ -72,3 +72,360 @@
 .table-view .column-header, .table-view .filler { -fx-background-color: #EEF2FF; -fx-text-fill: #4338CA; -fx-font-weight: bold; }
 .table-row-cell:selected { -fx-background-color: #E0E7FF; }
 .table-row-cell:selected .text { -fx-fill: #1E1B4B; }
+
+
+/* ================= TELA DE LOGIN (DARK / PLAY NEXA STYLE) ================= */
+.login-root {
+    -fx-background-color: #111215;
+}
+
+.login-left {
+    -fx-background-color: #111215;
+    -fx-border-color: #1f2229;
+    -fx-border-width: 0 1 0 0;
+}
+
+.login-brand {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.login-h1 {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.login-subtitle {
+    -fx-text-fill: #8c929e;
+    -fx-font-size: 12.5px;
+    -fx-line-spacing: 2px;
+}
+
+.login-label {
+    -fx-text-fill: #d1d5db;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* Sobrescreve o .text-field global apenas dentro do login */
+.login-root .login-input {
+    -fx-background-color: #222631;
+    -fx-text-fill: #ffffff;
+    -fx-prompt-text-fill: #6b7280;
+    -fx-background-radius: 7px;
+    -fx-border-color: #2f3543;
+    -fx-border-radius: 7px;
+    -fx-border-width: 1px;
+    -fx-padding: 10px 12px;
+    -fx-font-size: 13px;
+}
+
+.login-root .login-input:focused {
+    -fx-border-color: #ff6b4a;
+    -fx-background-color: #262b38;
+}
+
+/* Checkbox isolado do .check-box global */
+.login-root .login-checkbox {
+    -fx-text-fill: #d1d5db;
+    -fx-font-size: 12px;
+}
+
+.login-root .login-checkbox .box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-pref-width: 14px;
+    -fx-pref-height: 14px;
+}
+
+.login-root .login-checkbox:selected .box {
+    -fx-background-color: #ff6b4a;
+    -fx-border-color: #ff6b4a;
+}
+
+.login-root .login-checkbox:selected .mark {
+    -fx-background-color: #ffffff;
+}
+
+.login-link {
+    -fx-text-fill: #ff6b4a;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.login-link:hover {
+    -fx-text-fill: #ff8569;
+    -fx-underline: true;
+}
+
+.login-error {
+    -fx-text-fill: #ff5252;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.login-btn {
+    -fx-background-color: #ff6b4a;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7px;
+    -fx-padding: 11px 16px;
+    -fx-cursor: hand;
+}
+
+.login-btn:hover {
+    -fx-background-color: #ff7c5e;
+}
+
+.login-btn:pressed {
+    -fx-background-color: #e85a3a;
+}
+
+.login-muted {
+    -fx-text-fill: #8c929e;
+    -fx-font-size: 12px;
+}
+
+.login-badge {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 11px;
+}
+
+/* Painel Direito */
+.login-right {
+    -fx-background-color: linear-gradient(to bottom right, #3a2352, #231938, #141321);
+}
+
+.login-feature-icon {
+    -fx-background-color: rgba(255, 107, 74, 0.16);
+    -fx-text-fill: #ff6b4a;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-min-width: 28px;
+    -fx-min-height: 28px;
+    -fx-max-width: 28px;
+    -fx-max-height: 28px;
+    -fx-background-radius: 6px;
+}
+
+.login-feature-text {
+    -fx-text-fill: #e5e7eb;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+}
+
+.login-quote-card {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-width: 1px;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-padding: 16px 20px;
+}
+
+.login-quote-text {
+    -fx-text-fill: #d1d5db;
+    -fx-font-size: 12.5px;
+    -fx-font-style: italic;
+}
+
+.login-quote-author {
+    -fx-text-fill: #8c929e;
+    -fx-font-size: 11.5px;
+}
+
+/* Painel Direito com Imagem */
+.login-right {
+    -fx-background-image: url("banner.png"); /* Troque pelo nome exato do seu arquivo */
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+
+/* Camada escura por cima da imagem para dar leitura aos textos */
+.login-overlay {
+    -fx-background-color: linear-gradient(to top, rgba(17, 18, 21, 0.92) 0%, rgba(25, 20, 40, 0.55) 100%);
+}
+
+
+/* ... TODO O SEU CSS ANTERIOR FICA INTACTO ACIMA ... */
+
+/* Camada escura por cima da imagem para dar leitura aos textos */
+.login-overlay {
+    -fx-background-color: linear-gradient(to top, rgba(17, 18, 21, 0.92) 0%, rgba(25, 20, 40, 0.55) 100%);
+}
+
+/* ================= TELA DE CADASTRO (DARK PURPLE GLASS) ================= */
+.cadastro-root {
+    /* TROQUE "fundo-cadastro.png" PELO NOME DA SUA IMAGEM NA MESMA PASTA DO CSS */
+    -fx-background-image: url("fundo-cadastro.png");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+    -fx-background-color: #0e0c18;
+}
+
+.cadastro-overlay {
+    -fx-background-color: linear-gradient(to right, rgba(13, 11, 24, 0.72), rgba(13, 11, 24, 0.85));
+}
+
+.cad-brand-white {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.cad-brand-purple {
+    -fx-text-fill: #8b5cf6;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.cad-left-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.cad-left-sub {
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 13px;
+}
+
+.cad-tag-icon {
+    -fx-text-fill: #8b5cf6;
+    -fx-font-size: 13px;
+}
+
+.cad-tag-text {
+    -fx-text-fill: #a78bfa;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.cad-card {
+    -fx-background-color: rgba(18, 17, 29, 0.86);
+    -fx-border-color: rgba(139, 92, 246, 0.28);
+    -fx-border-width: 1px;
+    -fx-background-radius: 16px;
+    -fx-border-radius: 16px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.65), 35, 0.2, 0, 12);
+}
+
+.cad-header-icon {
+    -fx-text-fill: #8b5cf6;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.cad-h1 {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.cad-subtitle {
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 12px;
+}
+
+.cad-label {
+    -fx-text-fill: #e5e7eb;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.cadastro-root .cad-input {
+    -fx-background-color: rgba(31, 30, 46, 0.9);
+    -fx-text-fill: #ffffff;
+    -fx-prompt-text-fill: #6b7280;
+    -fx-background-radius: 8px;
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 9px 13px;
+    -fx-font-size: 13px;
+}
+
+.cadastro-root .cad-input:focused {
+    -fx-border-color: #8b5cf6;
+    -fx-background-color: rgba(38, 36, 56, 0.95);
+}
+
+.cad-btn-upload {
+    -fx-background-color: rgba(139, 92, 246, 0.14);
+    -fx-border-color: rgba(139, 92, 246, 0.35);
+    -fx-border-width: 1px;
+    -fx-text-fill: #e5e7eb;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-padding: 8px 14px;
+    -fx-cursor: hand;
+}
+
+.cad-btn-upload:hover {
+    -fx-background-color: rgba(139, 92, 246, 0.25);
+    -fx-border-color: #8b5cf6;
+}
+
+.cad-btn-primary {
+    -fx-background-color: linear-gradient(to right, #7c3aed, #8b5cf6);
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-padding: 12px 20px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(124, 58, 237, 0.45), 16, 0.15, 0, 4);
+}
+
+.cad-btn-primary:hover {
+    -fx-background-color: linear-gradient(to right, #8b5cf6, #9333ea);
+}
+
+.cad-btn-primary:pressed {
+    -fx-background-color: #6d28d9;
+}
+
+.cad-error {
+    -fx-text-fill: #f87171;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.cad-muted {
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 12px;
+}
+
+.cad-muted-small {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 11px;
+}
+
+.cad-separator *.line {
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-border-width: 1 0 0 0;
+}
+
+.cad-link {
+    -fx-text-fill: #8b5cf6;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.cad-link:hover {
+    -fx-text-fill: #a78bfa;
+    -fx-underline: true;
+}
