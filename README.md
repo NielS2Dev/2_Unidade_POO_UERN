@@ -1,7 +1,7 @@
 # NGameCritics
 
 <p align="center">
-  <a href="COLOCAR_LINK_DO_YOUTUBE_AQUI"><img src="https://img.shields.io/badge/%E2%96%B6%20Assistir%20o%20v%C3%ADdeo-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Assistir o vídeo no YouTube"></a>
+  <a href="https://youtu.be/tYEIHUvww9M"><img src="https://img.shields.io/badge/%E2%96%B6%20Assistir%20o%20v%C3%ADdeo-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Assistir o vídeo no YouTube"></a>
   <a href="#instalação-das-ferramentas"><img src="https://img.shields.io/badge/%E2%AC%87%20Baixar%20o%20necess%C3%A1rio-Instala%C3%A7%C3%A3o-2E7D32?style=for-the-badge" alt="Ir para a instalação das ferramentas"></a>
   <a href="#como-executar"><img src="https://img.shields.io/badge/%F0%9F%9A%80%20Executar%20o%20projeto-Como%20executar-1565C0?style=for-the-badge" alt="Ir direto para Como executar"></a>
 </p>
@@ -10,11 +10,17 @@
 
 Sistema desktop para catalogar jogos e reunir avaliações e reviews da comunidade. Trabalho interdisciplinar da Unidade 3 de Programação Orientada a Objetos (UERN – Natal), integrado com Banco de Dados.
 
+Interface em **JavaFX (FXML + CSS)**, back-end em **Java puro** com **JDBC** e banco **MySQL**. Não usa JPA/Hibernate nem `@Entity`: todo acesso aos dados é feito com SQL escrito à mão, em `PreparedStatement`.
+
 ## Vídeo de demonstração
 
-[![Vídeo de demonstração](docs/prints/miniatura.png)]([COLOCAR_LINK_DO_YOUTUBE_AQUI](https://youtu.be/tYEIHUvww9M))
-
-Link: **COLOCAR_LINK_DO_YOUTUBE_AQUI**
+<p align="center">
+  <a href="https://youtu.be/tYEIHUvww9M">
+    <img src="https://img.youtube.com/vi/tYEIHUvww9M/maxresdefault.jpg" alt="Assistir ao vídeo de demonstração" width="640">
+  </a>
+  <br>
+  ▶️ <b>Clique na imagem para assistir no YouTube</b>
+</p>
 
 ## Telas do sistema
 
