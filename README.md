@@ -16,3 +16,6 @@ Sem o arquivo, aparece a imagem padrão `src/main/resources/fxml/capa_padrao.png
 
 ## Logins do script
 `Niel` / `admin@uern.br` (ADMIN) e `GuiLacerda`, `Geovane26`, `SayanBr`, `MariClara`, `JoaoV` (USER); senha de todos: `1234`.
+
+
+<h1>COMO INSTALAR O MAVEN NO LINUX E NO WINDOWS </h1>  
