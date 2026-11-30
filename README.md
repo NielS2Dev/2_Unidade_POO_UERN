@@ -10,11 +10,9 @@
 
 Sistema desktop para catalogar jogos e reunir avaliações e reviews da comunidade. Trabalho interdisciplinar da Unidade 3 de Programação Orientada a Objetos (UERN – Natal), integrado com Banco de Dados.
 
-Interface em **JavaFX (FXML + CSS)**, back-end em **Java puro** com **JDBC** e banco **MySQL**. Não usa JPA/Hibernate nem `@Entity`: todo acesso aos dados é feito com SQL escrito à mão, em `PreparedStatement`.
-
 ## Vídeo de demonstração
 
-[![Vídeo de demonstração](docs/prints/miniatura.png)](COLOCAR_LINK_DO_YOUTUBE_AQUI)
+[![Vídeo de demonstração](docs/prints/miniatura.png)]([COLOCAR_LINK_DO_YOUTUBE_AQUI](https://youtu.be/tYEIHUvww9M))
 
 Link: **COLOCAR_LINK_DO_YOUTUBE_AQUI**
 
