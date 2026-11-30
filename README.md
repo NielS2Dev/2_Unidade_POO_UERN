@@ -189,8 +189,8 @@ Veja o passo a passo acima na prática, com o sistema rodando:
 
 
 <p align="center">
-  <a href="https://youtu.be/yfhIvN_zrb8">
-    <img src="https://img.youtube.com/vi/tYEIHUvww9M/hqdefault.jpg" alt="Como executar o projeto" width="640">
+  <a href="https://youtu.be/WLxmHxp5fic">
+    <img src="https://img.youtube.com/vi/WLxmHxp5fic/hqdefault.jpg" alt="Como executar o projeto" width="640">
   </a>
   <br>
   ▶️ <b>Clique na imagem para ver como executar o projeto</b>
