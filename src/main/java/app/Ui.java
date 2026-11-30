@@ -12,7 +12,6 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
-/** Utilidades de interface: mensagens, alertas e formatação (nota 0-10, preço, data). */
 public final class Ui {
 
     private static final Locale PT_BR = Locale.forLanguageTag("pt-BR");
@@ -20,14 +19,12 @@ public final class Ui {
 
     private Ui() { }
 
-    // ---------- Alertas ----------
     public static void info(String msg) { mostrar(Alert.AlertType.INFORMATION, "Aviso", msg); }
 
     public static void erro(String msg) { mostrar(Alert.AlertType.ERROR, "Erro", msg); }
 
     public static void erro(SQLException e) { erro(mensagem(e)); }
 
-    /** Pergunta de confirmação com botões em português. */
     public static boolean confirmar(String msg, String textoBotao) {
         ButtonType sim = new ButtonType(textoBotao, ButtonBar.ButtonData.OK_DONE);
         ButtonType nao = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
@@ -46,7 +43,6 @@ public final class Ui {
         a.showAndWait();
     }
 
-    // ---------- Rótulo de erro (lblErro) ----------
     public static void mostrarErro(Label lbl, String msg) {
         lbl.setText(msg);
         lbl.setManaged(true);
@@ -58,7 +54,6 @@ public final class Ui {
         lbl.setManaged(false);
     }
 
-    // ---------- Mensagens amigáveis para erros de SQL ----------
     public static String mensagem(SQLException e) {
         String estado = e.getSQLState() == null ? "" : e.getSQLState();
         int codigo = e.getErrorCode();
@@ -75,8 +70,6 @@ public final class Ui {
         }
     }
 
-    // ---------- Formatação ----------
-    /** Nota na escala 0-10 com no mínimo 1 casa: 9.50 -> "9.5", 10.00 -> "10.0", 9.25 -> "9.25". */
     public static String nota(BigDecimal n) {
         if (n == null) return "0.0";
         String s = String.format(Locale.US, "%.2f", n);

@@ -4,16 +4,15 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Tabela REVIEW (com os comentários carregados quando necessário). */
 public class Review {
     private int id;
     private String titulo;
-    private String texto;         // coluna textoDescritivo
-    private LocalDateTime data;   // coluna dataPublicacao
+    private String texto;
+    private LocalDateTime data;
     private int idUsuario;
     private int idJogo;
-    private String nickAutor;     // só para exibição
-    private String nomeJogo;      // só para exibição
+    private String nickAutor;
+    private String nomeJogo;
     private List<Comentario> comentarios = new ArrayList<>();
 
     public int getId() { return id; }

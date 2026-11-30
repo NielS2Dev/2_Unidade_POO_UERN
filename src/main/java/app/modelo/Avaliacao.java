@@ -3,14 +3,13 @@ package app.modelo;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-/** Tabela AVALIACAO (nota de 0 a 10; um usuário avalia cada jogo uma vez). */
 public class Avaliacao {
     private int id;
     private BigDecimal nota;
     private LocalDateTime data;
     private int idUsuario;
     private int idJogo;
-    private String nomeJogo;      // só para exibição nas tabelas
+    private String nomeJogo;
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }

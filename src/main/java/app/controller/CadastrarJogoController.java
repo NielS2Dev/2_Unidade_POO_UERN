@@ -28,10 +28,9 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Cadastro de jogo (só ADMIN): grava JOGO, JOGO_GENERO e JOGO_PLATAFORMA em uma transação. */
 public class CadastrarJogoController extends TelaBase {
 
-    private static final BigDecimal PRECO_MAXIMO = new BigDecimal("99999999.99");   // DECIMAL(10,2)
+    private static final BigDecimal PRECO_MAXIMO = new BigDecimal("99999999.99");
 
     @FXML private TextField txtNome;
     @FXML private TextField txtPreco;
@@ -50,14 +49,13 @@ public class CadastrarJogoController extends TelaBase {
     @FXML
     private void initialize() {
         if (!prepararTela()) return;
-        if (!Sessao.getUsuario().isAdmin()) {                 // só ADMIN cadastra jogos
+        if (!Sessao.getUsuario().isAdmin()) {
             Platform.runLater(() -> Navegador.ir("Catalogo"));
             return;
         }
         carregarOpcoes();
     }
 
-    /** Checkboxes de gêneros e plataformas gerados a partir das tabelas do banco. */
     private void carregarOpcoes() {
         try {
             for (Genero g : new GeneroDAO().listarTodos()) {
@@ -104,7 +102,6 @@ public class CadastrarJogoController extends TelaBase {
         if (generos.isEmpty()) { Ui.mostrarErro(lblErro, "Escolha pelo menos um gênero."); return; }
         if (plataformas.isEmpty()) { Ui.mostrarErro(lblErro, "Escolha pelo menos uma plataforma."); return; }
 
-        // 1) copia a capa para a pasta capas/ (guarda só o nome do arquivo)
         String nomeCapa = null;
         if (arquivoCapa != null) {
             try {
@@ -115,7 +112,6 @@ public class CadastrarJogoController extends TelaBase {
             }
         }
 
-        // 2) grava no banco (transação)
         Jogo j = new Jogo();
         j.setNome(nome);
         j.setPreco(preco);
@@ -125,7 +121,7 @@ public class CadastrarJogoController extends TelaBase {
         try {
             jogoDAO.inserir(j, generos, plataformas);
         } catch (SQLException e) {
-            if (nomeCapa != null) Capas.apagar(nomeCapa);     // desfaz a cópia da capa
+            if (nomeCapa != null) Capas.apagar(nomeCapa);
             Ui.mostrarErro(lblErro, Ui.mensagem(e));
             return;
         }
@@ -133,7 +129,6 @@ public class CadastrarJogoController extends TelaBase {
         Navegador.ir("Catalogo");
     }
 
-    /** Converte o preço aceitando vírgula ("67,90") e separador de milhar ("1.234,56"). */
     private BigDecimal lerPreco(String texto) {
         String t = texto == null ? "" : texto.trim().replace("R$", "").replace(" ", "");
         if (t.isEmpty()) {

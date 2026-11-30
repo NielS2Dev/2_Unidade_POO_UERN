@@ -16,7 +16,6 @@ import javafx.scene.control.TextField;
 import java.sql.SQLException;
 import java.util.prefs.Preferences;
 
-/** Tela de login: e-mail ou nick + senha. Com os campos vazios, entra como visitante. */
 public class LoginController {
 
     private static final String CHAVE_LOGIN = "ultimoLogin";
@@ -34,7 +33,6 @@ public class LoginController {
 
     @FXML
     private void initialize() {
-        // "Lembrar da Conta": guarda só o login (nunca a senha)
         String lembrado = prefs.get(CHAVE_LOGIN, "");
         if (!lembrado.isEmpty()) {
             txtUsuario.setText(lembrado);
@@ -48,7 +46,6 @@ public class LoginController {
         String login = txtUsuario.getText() == null ? "" : txtUsuario.getText().trim();
         String senha = txtSenha.getText() == null ? "" : txtSenha.getText();
 
-        // Sem digitar nada: entra como visitante (só navega, não avalia nem escreve)
         if (login.isEmpty() && senha.isEmpty()) {
             Sessao.entrar(Usuario.visitante());
             Navegador.ir("Catalogo");

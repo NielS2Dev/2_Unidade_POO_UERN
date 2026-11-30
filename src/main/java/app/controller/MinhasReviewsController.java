@@ -18,7 +18,6 @@ import javafx.scene.layout.VBox;
 
 import java.sql.SQLException;
 
-/** Minhas reviews: listar, editar e excluir somente as do usuário logado. */
 public class MinhasReviewsController extends TelaBase {
 
     @FXML private TableView<Review> tbReviews;
@@ -32,7 +31,6 @@ public class MinhasReviewsController extends TelaBase {
     private void initialize() {
         if (!prepararTela()) return;
 
-        // As colunas já existem no FXML (Jogo, Título, Data), nesta ordem
         TableColumn<Review, String> colJogo = (TableColumn<Review, String>) tbReviews.getColumns().get(0);
         TableColumn<Review, String> colTitulo = (TableColumn<Review, String>) tbReviews.getColumns().get(1);
         TableColumn<Review, String> colData = (TableColumn<Review, String>) tbReviews.getColumns().get(2);

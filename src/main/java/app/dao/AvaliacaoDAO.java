@@ -12,12 +12,10 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Acesso à tabela AVALIACAO. Toda alteração recalcula JOGO.notaMedia na mesma transação. */
 public class AvaliacaoDAO {
 
     private final JogoDAO jogoDAO = new JogoDAO();
 
-    /** Avaliação do usuário para o jogo, ou null se ainda não avaliou. */
     public Avaliacao buscar(int idUsuario, int idJogo) throws SQLException {
         String sql = "SELECT idAvaliacao, notaAtribuida, dataAvaliacao, idUsuario, idJogo "
                    + "FROM AVALIACAO WHERE idUsuario = ? AND idJogo = ?";
@@ -30,7 +28,6 @@ public class AvaliacaoDAO {
         }
     }
 
-    /** Insere a avaliação ou, se o usuário já avaliou o jogo (UNIQUE), atualiza a nota. */
     public void salvar(int idUsuario, int idJogo, BigDecimal nota) throws SQLException {
         try (Connection c = Conexao.obter()) {
             c.setAutoCommit(false);
@@ -71,7 +68,6 @@ public class AvaliacaoDAO {
         }
     }
 
-    /** Avaliações do usuário, da mais recente para a mais antiga, com o nome do jogo. */
     public List<Avaliacao> listarPorUsuario(int idUsuario) throws SQLException {
         String sql = "SELECT a.idAvaliacao, a.notaAtribuida, a.dataAvaliacao, a.idUsuario, a.idJogo, j.nome "
                    + "FROM AVALIACAO a JOIN JOGO j ON j.idJogo = a.idJogo "
@@ -90,7 +86,6 @@ public class AvaliacaoDAO {
         return lista;
     }
 
-    /** Altera a nota de uma avaliação do próprio usuário. Retorna false se não for dele. */
     public boolean alterarNota(Avaliacao a, int idUsuario, BigDecimal novaNota) throws SQLException {
         String sql = "UPDATE AVALIACAO SET notaAtribuida = ?, dataAvaliacao = CURRENT_TIMESTAMP "
                    + "WHERE idAvaliacao = ? AND idUsuario = ?";
@@ -114,7 +109,6 @@ public class AvaliacaoDAO {
         }
     }
 
-    /** Remove uma avaliação do próprio usuário. Retorna false se não for dele. */
     public boolean remover(Avaliacao a, int idUsuario) throws SQLException {
         String sql = "DELETE FROM AVALIACAO WHERE idAvaliacao = ? AND idUsuario = ?";
         try (Connection c = Conexao.obter()) {

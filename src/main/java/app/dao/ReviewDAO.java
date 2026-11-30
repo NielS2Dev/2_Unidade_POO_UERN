@@ -14,7 +14,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Acesso à tabela REVIEW. */
 public class ReviewDAO {
 
     public void inserir(Review r) throws SQLException {
@@ -28,7 +27,6 @@ public class ReviewDAO {
         }
     }
 
-    /** Reviews da comunidade para um jogo (mais recentes primeiro), já com seus comentários. */
     public List<Review> listarPorJogo(int idJogo) throws SQLException {
         String sql = "SELECT r.idReview, r.titulo, r.textoDescritivo, r.dataPublicacao, r.idUsuario, r.idJogo, u.nick "
                    + "FROM REVIEW r JOIN USUARIO u ON u.idUsuario = r.idUsuario "
@@ -53,7 +51,6 @@ public class ReviewDAO {
         return lista;
     }
 
-    /** Reviews do usuário (mais recentes primeiro), com o nome do jogo. */
     public List<Review> listarPorUsuario(int idUsuario) throws SQLException {
         String sql = "SELECT r.idReview, r.titulo, r.textoDescritivo, r.dataPublicacao, r.idUsuario, r.idJogo, j.nome "
                    + "FROM REVIEW r JOIN JOGO j ON j.idJogo = r.idJogo "
@@ -72,7 +69,6 @@ public class ReviewDAO {
         return lista;
     }
 
-    /** Edita título e texto de uma review do próprio usuário. Retorna false se não for dele. */
     public boolean atualizar(Review r, int idUsuario) throws SQLException {
         String sql = "UPDATE REVIEW SET titulo = ?, textoDescritivo = ? WHERE idReview = ? AND idUsuario = ?";
         try (Connection c = Conexao.obter(); PreparedStatement ps = c.prepareStatement(sql)) {
@@ -84,7 +80,6 @@ public class ReviewDAO {
         }
     }
 
-    /** Exclui uma review do próprio usuário (os comentários vão junto, por ON DELETE CASCADE). */
     public boolean excluir(int idReview, int idUsuario) throws SQLException {
         String sql = "DELETE FROM REVIEW WHERE idReview = ? AND idUsuario = ?";
         try (Connection c = Conexao.obter(); PreparedStatement ps = c.prepareStatement(sql)) {

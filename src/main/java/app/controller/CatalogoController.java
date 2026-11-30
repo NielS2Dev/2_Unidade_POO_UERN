@@ -28,7 +28,6 @@ import javafx.scene.layout.VBox;
 import java.sql.SQLException;
 import java.util.List;
 
-/** Catálogo: cards de jogos com busca por nome e filtros de gênero, plataforma e promoção. */
 public class CatalogoController extends TelaBase {
 
     @FXML private Button btnNovoJogo;
@@ -38,7 +37,6 @@ public class CatalogoController extends TelaBase {
     @FXML private CheckBox chkPromocao;
     @FXML private FlowPane flowJogos;
 
-    // Itens "Todos": id 0 = sem filtro
     private final Genero todosGeneros = new Genero(0, "Todos os gêneros");
     private final Plataforma todasPlataformas = new Plataforma(0, "Todas as plataformas");
 
@@ -61,7 +59,6 @@ public class CatalogoController extends TelaBase {
         carregarJogos();
     }
 
-    /** Combos de gênero e plataforma vêm das tabelas GENERO e PLATAFORMA. */
     private void carregarFiltros() {
         try {
             cbGenero.getItems().add(todosGeneros);
@@ -100,7 +97,6 @@ public class CatalogoController extends TelaBase {
         flowJogos.getChildren().add(l);
     }
 
-    /** Monta o card com a mesma estrutura e as mesmas classes de estilo do FXML original. */
     private VBox criarCard(Jogo j) {
         VBox card = new VBox();
         card.getStyleClass().add("game-card");

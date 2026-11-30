@@ -35,7 +35,6 @@ import java.sql.SQLException;
 import java.util.List;
 import java.util.stream.Collectors;
 
-/** Detalhes do jogo: dados, avaliação (0-10), reviews da comunidade e comentários. */
 public class DetalheJogoController extends TelaBase {
 
     @FXML private StackPane stackCapa;
@@ -80,7 +79,6 @@ public class DetalheJogoController extends TelaBase {
         carregarReviews();
     }
 
-    /** Preenche os dados do jogo. Retorna false se o jogo não pôde ser carregado. */
     private boolean carregarJogo() {
         try {
             Jogo j = jogoDAO.buscarPorId(idJogo);
@@ -107,7 +105,6 @@ public class DetalheJogoController extends TelaBase {
         }
     }
 
-    /** Só atualiza a nota média mostrada (depois de avaliar). */
     private void atualizarNotaMedia() {
         try {
             Jogo j = jogoDAO.buscarPorId(idJogo);
@@ -117,14 +114,12 @@ public class DetalheJogoController extends TelaBase {
         }
     }
 
-    /** Visitante (sem conta) não pode interagir: mostra aviso e retorna true. */
     private boolean visitante() {
         if (!Sessao.getUsuario().isVisitante()) return false;
         Ui.info("Você entrou como visitante. Crie uma conta ou faça login para avaliar, escrever reviews e comentar.");
         return true;
     }
 
-    /** Se o usuário já avaliou este jogo, o slider começa na nota dele. */
     private void carregarMinhaNota() {
         if (Sessao.getUsuario().isVisitante()) return;
         try {
@@ -176,7 +171,6 @@ public class DetalheJogoController extends TelaBase {
         }
     }
 
-    /** Recria a lista de reviews da comunidade, cada uma com seus comentários. */
     private void carregarReviews() {
         boxReviews.getChildren().clear();
         try {

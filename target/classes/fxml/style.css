@@ -264,8 +264,8 @@
 
 /* ================= TELA DE CADASTRO (DARK PURPLE GLASS) ================= */
 .cadastro-root {
-    /* TROQUE "fundo-cadastro.png" PELO NOME DA SUA IMAGEM NA MESMA PASTA DO CSS */
-    -fx-background-image: url("fundo-cadastro.png");
+    /* Wallpaper exclusivo da tela de cadastro (mesma pasta do style.css) */
+    -fx-background-image: url("wallpapercadastro.png");
     -fx-background-size: cover;
     -fx-background-position: center center;
     -fx-background-repeat: no-repeat;
@@ -754,6 +754,20 @@
 .app-root .comment-box {
     -fx-background-color: rgba(139, 92, 246, 0.12);
     -fx-background-radius: 10px;
+}
+
+.app-root .comment-box {
+    -fx-background-color: rgba(139, 92, 246, 0.12);
+    -fx-background-radius: 10px;
+}
+
+.app-root .comment-box .label {
+    -fx-text-fill: #e5e7eb;
+    -fx-font-size: 13px;
+}
+
+.app-root .comment-box .text {
+    -fx-fill: #e5e7eb;
 }
 
 /* Slider de Nota (DetalheJogo) */

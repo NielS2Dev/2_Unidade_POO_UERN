@@ -10,7 +10,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Acesso à tabela GENERO. */
 public class GeneroDAO {
 
     public List<Genero> listarTodos() throws SQLException {

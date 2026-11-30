@@ -4,16 +4,15 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Tabela JOGO (mais gêneros e plataformas vindos das tabelas de ligação). */
 public class Jogo {
     private int id;
     private String nome;
-    private String capa;          // só o nome do arquivo, ex.: "fh4.png"
+    private String capa;
     private String resumo;
     private BigDecimal preco = BigDecimal.ZERO;
     private boolean emPromocao;
     private BigDecimal notaMedia = BigDecimal.ZERO;
-    private String plataformasResumo = "";           // "PC • Xbox One" (para o card do catálogo)
+    private String plataformasResumo = "";
     private List<Genero> generos = new ArrayList<>();
     private List<Plataforma> plataformas = new ArrayList<>();
 

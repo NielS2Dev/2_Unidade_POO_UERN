@@ -10,7 +10,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Acesso à tabela USUARIO. */
 public class UsuarioDAO {
 
     private static final String COLUNAS = "idUsuario, email, senha, nivelAcesso, nomeCompleto, nick";
@@ -30,7 +29,6 @@ public class UsuarioDAO {
         return null;
     }
 
-    /** Lista todos os usuários cadastrados (uso exclusivo da tela ADMIN). */
     public List<Usuario> listarTodos() throws SQLException {
         List<Usuario> lista = new ArrayList<>();
         String sql = "SELECT " + COLUNAS + " FROM USUARIO ORDER BY idUsuario";

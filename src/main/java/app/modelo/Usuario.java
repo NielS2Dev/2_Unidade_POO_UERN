@@ -1,11 +1,10 @@
 package app.modelo;
 
-/** Tabela USUARIO. */
 public class Usuario {
     private int id;
     private String email;
     private String senha;
-    private String nivelAcesso;   // 'ADMIN' ou 'USER' (valores do ENUM)
+    private String nivelAcesso;
     private String nomeCompleto;
     private String nick;
 
@@ -24,7 +23,6 @@ public class Usuario {
 
     public boolean isAdmin() { return "ADMIN".equals(nivelAcesso); }
 
-    /** Cria o usuário "Visitante" (entrou sem conta; não existe no banco, id 0). */
     public static Usuario visitante() {
         Usuario u = new Usuario();
         u.setId(0);
@@ -36,7 +34,6 @@ public class Usuario {
 
     public boolean isVisitante() { return id == 0; }
 
-    /** Texto mostrado na tela: ADMIN -> "ADM", USER -> "Membro", sem conta -> "Visitante". */
     public String getNivelExibicao() {
         if (isVisitante()) return "Visitante";
         return isAdmin() ? "ADM" : "Membro";

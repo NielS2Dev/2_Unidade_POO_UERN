@@ -11,10 +11,8 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Acesso à tabela COMENTARIO. */
 public class ComentarioDAO {
 
-    /** Todos os comentários das reviews de um jogo, do mais antigo para o mais novo. */
     public List<Comentario> listarPorJogo(int idJogo) throws SQLException {
         String sql = "SELECT c.idComentario, c.texto, c.dataComentario, c.idUsuario, c.idReview, u.nick "
                    + "FROM COMENTARIO c "

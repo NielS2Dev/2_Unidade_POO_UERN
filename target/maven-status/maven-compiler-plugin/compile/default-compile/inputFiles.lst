@@ -1,29 +1,29 @@
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/dao/ComentarioDAO.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/controller/MinhasReviewsController.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/Main.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/dao/UsuarioDAO.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/controller/CatalogoController.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/modelo/Genero.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/Ui.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/controller/DetalheJogoController.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/dao/ReviewDAO.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/Sessao.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/controller/UsuariosController.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/dao/AvaliacaoDAO.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/dao/PlataformaDAO.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/db/Conexao.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/controller/CadastrarJogoController.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/modelo/Usuario.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/modelo/Plataforma.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/controller/TelaBase.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/Navegador.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/modelo/Avaliacao.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/modelo/Jogo.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/dao/GeneroDAO.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/controller/CadastroController.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/controller/MinhasAvaliacoesController.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/Capas.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/modelo/Comentario.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/modelo/Review.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/controller/LoginController.java
-/media/niel/1A729DB6729D975B/1 - Meu Banco de Dados/2_Unidade_POO_UERN/src/main/java/app/dao/JogoDAO.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\Capas.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\controller\CadastrarJogoController.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\controller\CadastroController.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\controller\CatalogoController.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\controller\DetalheJogoController.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\controller\LoginController.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\controller\MinhasAvaliacoesController.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\controller\MinhasReviewsController.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\controller\TelaBase.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\controller\UsuariosController.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\dao\AvaliacaoDAO.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\dao\ComentarioDAO.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\dao\GeneroDAO.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\dao\JogoDAO.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\dao\PlataformaDAO.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\dao\ReviewDAO.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\dao\UsuarioDAO.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\db\Conexao.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\Main.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\modelo\Avaliacao.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\modelo\Comentario.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\modelo\Genero.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\modelo\Jogo.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\modelo\Plataforma.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\modelo\Review.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\modelo\Usuario.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\Navegador.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\Sessao.java
+C:\Users\Niel\Documents\GitHub\2_Unidade_POO_UERN\src\main\java\app\Ui.java

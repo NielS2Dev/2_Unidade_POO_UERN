@@ -11,10 +11,8 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Acesso à tabela JOGO e às ligações JOGO_GENERO / JOGO_PLATAFORMA. */
 public class JogoDAO {
 
-    // Colunas do JOGO + lista de plataformas já montada pelo banco ("PC • Xbox One")
     private static final String SELECT_JOGO =
         "SELECT j.idJogo, j.nome, j.capa, j.resumo, j.preco, j.emPromocao, j.notaMedia, "
       + "(SELECT GROUP_CONCAT(p.nomePlataforma ORDER BY p.idPlataforma SEPARATOR ' • ') "
@@ -22,10 +20,6 @@ public class JogoDAO {
       + "  WHERE jp.idJogo = j.idJogo) AS plataformas "
       + "FROM JOGO j ";
 
-    /**
-     * Lista jogos com filtros opcionais. Os valores sempre vão por parâmetro (?);
-     * só os pedaços fixos de SQL são concatenados.
-     */
     public List<Jogo> listar(String busca, Integer idGenero, Integer idPlataforma, boolean soPromocao)
             throws SQLException {
         StringBuilder sql = new StringBuilder(SELECT_JOGO).append("WHERE 1 = 1 ");
@@ -61,7 +55,6 @@ public class JogoDAO {
         return lista;
     }
 
-    /** Busca um jogo pelo id, já com gêneros e plataformas. Retorna null se não existir. */
     public Jogo buscarPorId(int idJogo) throws SQLException {
         Jogo jogo = null;
         try (Connection c = Conexao.obter();
@@ -78,10 +71,6 @@ public class JogoDAO {
         return jogo;
     }
 
-    /**
-     * Insere o jogo e suas ligações com gêneros e plataformas em UMA transação.
-     * notaMedia e emPromocao ficam com o valor padrão do banco.
-     */
     public int inserir(Jogo jogo, List<Integer> idsGeneros, List<Integer> idsPlataformas) throws SQLException {
         String sqlJogo = "INSERT INTO JOGO (nome, capa, resumo, preco) VALUES (?, ?, ?, ?)";
         String sqlGenero = "INSERT INTO JOGO_GENERO (idJogo, idGenero) VALUES (?, ?)";
@@ -93,7 +82,7 @@ public class JogoDAO {
                 int idJogo;
                 try (PreparedStatement ps = c.prepareStatement(sqlJogo, Statement.RETURN_GENERATED_KEYS)) {
                     ps.setString(1, jogo.getNome());
-                    ps.setString(2, jogo.getCapa());      // null se não escolheu capa
+                    ps.setString(2, jogo.getCapa());
                     ps.setString(3, jogo.getResumo());
                     ps.setBigDecimal(4, jogo.getPreco());
                     ps.executeUpdate();
@@ -127,10 +116,6 @@ public class JogoDAO {
         }
     }
 
-    /**
-     * Recalcula JOGO.notaMedia = AVG(notaAtribuida) das avaliações do jogo (0.00 se não houver).
-     * Usa a conexão recebida para participar da mesma transação da avaliação.
-     */
     public void recalcularNotaMedia(Connection c, int idJogo) throws SQLException {
         String sql = "UPDATE JOGO SET notaMedia = COALESCE("
                    + "(SELECT ROUND(AVG(a.notaAtribuida), 2) FROM AVALIACAO a WHERE a.idJogo = ?), 0) "

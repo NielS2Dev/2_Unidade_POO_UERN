@@ -14,7 +14,6 @@ import javafx.scene.control.TextField;
 import java.sql.SQLException;
 import java.util.regex.Pattern;
 
-/** Tela de cadastro de usuário (nível USER). */
 public class CadastroController {
 
     private static final Pattern EMAIL = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
@@ -33,7 +32,6 @@ public class CadastroController {
 
     @FXML
     private void initialize() {
-        // O banco não tem coluna para foto de perfil, então o recurso fica desativado.
         btnEscolherFoto.setDisable(true);
         lblArquivo.setText("indisponível");
     }
@@ -70,7 +68,7 @@ public class CadastroController {
             u.setNomeCompleto(nome);
             u.setNick(nick);
             u.setEmail(email);
-            u.setSenha(senha);           // texto puro, como o banco já funciona
+            u.setSenha(senha);
             usuarioDAO.inserir(u);
             Ui.info("Conta criada com sucesso! Faça login para continuar.");
             Navegador.ir("Login");

@@ -16,7 +16,6 @@ public abstract class TelaBase {
     @FXML protected Button btnCadastrar;
     @FXML protected Button btnUsuarios;
 
-    /** Preenche o cabeçalho. Retorna false (e volta ao Login) se não houver usuário logado. */
     protected boolean prepararTela() {
         Usuario u = Sessao.getUsuario();
         if (u == null) {
@@ -39,7 +38,6 @@ public abstract class TelaBase {
         return true;
     }
 
-    // ---------- Navegação (barra lateral) ----------
     @FXML protected void irCatalogo()         { Navegador.ir("Catalogo"); }
     @FXML protected void irMinhasReviews()    { Navegador.ir("MinhasReviews"); }
     @FXML protected void irMinhasAvaliacoes() { Navegador.ir("MinhasAvaliacoes"); }

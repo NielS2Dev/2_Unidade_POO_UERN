@@ -1,116 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
-<StackPane maxHeight="720.0" maxWidth="1280.0" minHeight="720.0" minWidth="1280.0" prefHeight="720.0" prefWidth="1280.0" styleClass="cadastro-root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.controller.CadastroController">
-   
+<StackPane maxHeight="720.0" maxWidth="1280.0" minHeight="720.0" minWidth="1280.0" prefHeight="720.0" prefWidth="1280.0" styleClass="cadastro-root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/25.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.controller.CadastroController">
+
    <!-- Película escura sobre o wallpaper para dar leitura -->
    <HBox alignment="CENTER" styleClass="cadastro-overlay">
       <padding>
          <Insets bottom="32.0" left="48.0" right="48.0" top="32.0" />
       </padding>
 
-      <!-- COLUNA DIREITA: CARD TRANSLÚCIDO DO FORMULÁRIO -->
-      <VBox alignment="CENTER_LEFT" maxWidth="520.0" minWidth="520.0" prefWidth="520.0" spacing="7.0" styleClass="cad-card">
-         <padding>
-            <Insets bottom="28.0" left="42.0" right="42.0" top="28.0" />
-         </padding>
-
-         <!-- Cabeçalho do Card -->
-         <HBox alignment="CENTER_LEFT" spacing="14.0">
-            <VBox.margin>
-               <Insets bottom="8.0" />
-            </VBox.margin>
-            <VBox alignment="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="45.0" prefWidth="434.0" spacing="2.0">
-               <Label styleClass="cad-h1" text="Cadastro" />
-               <Label styleClass="cad-subtitle" text="Preencha os dados abaixo para criar sua conta." />
-            </VBox>
-         </HBox>
-
-         <!-- Nome Completo -->
-         <Label styleClass="cad-label" text="👤  Nome completo" />
-         <TextField fx:id="txtNomeCompleto" styleClass="cad-input" />
-
-         <!-- Nick -->
-         <Label styleClass="cad-label" text="🏷  Nick">
-            <VBox.margin>
-               <Insets top="2.0" />
-            </VBox.margin>
-         </Label>
-         <TextField fx:id="txtNick" styleClass="cad-input" />
-
-         <!-- E-mail -->
-         <Label styleClass="cad-label" text="✉  E-mail">
-            <VBox.margin>
-               <Insets top="2.0" />
-            </VBox.margin>
-         </Label>
-         <TextField fx:id="txtEmail" styleClass="cad-input" />
-
-         <!-- Senha -->
-         <Label styleClass="cad-label" text="🔒  Senha">
-            <VBox.margin>
-               <Insets top="2.0" />
-            </VBox.margin>
-         </Label>
-         <PasswordField fx:id="txtSenha" styleClass="cad-input" />
-
-         <!-- Foto de Perfil -->
-         <Label styleClass="cad-label" text="📷  Foto de perfil (opcional)">
-            <VBox.margin>
-               <Insets top="2.0" />
-            </VBox.margin>
-         </Label>
-         <HBox alignment="CENTER_LEFT" spacing="14.0">
-            <Button fx:id="btnEscolherFoto" onAction="#escolherFoto" styleClass="cad-btn-upload" text="🖼  Escolher imagem" />
-            <Label fx:id="lblArquivo" styleClass="cad-muted" />
-         </HBox>
-
-         <!-- Mensagem de Erro (Preservada) -->
-         <Label fx:id="lblErro" managed="false" styleClass="cad-error" visible="false" />
-
-         <!-- Botão Criar Conta -->
-         <Button fx:id="btnCriarConta" defaultButton="true" maxWidth="Infinity" onAction="#criarConta" styleClass="cad-btn-primary" text=" Criar Conta">
-            <VBox.margin>
-               <Insets top="8.0" />
-            </VBox.margin>
-         </Button>
-
-         <!-- Divisor "ou" -->
-         <HBox alignment="CENTER" spacing="12.0">
-            <VBox.margin>
-               <Insets top="4.0" />
-            </VBox.margin>
-            <Separator styleClass="cad-separator" HBox.hgrow="ALWAYS" />
-            <Label styleClass="cad-muted-small" text="ou" />
-            <Separator styleClass="cad-separator" HBox.hgrow="ALWAYS" />
-         </HBox>
-
-         <!-- Link Voltar para Login -->
-         <HBox alignment="CENTER" spacing="4.0">
-            <Label styleClass="cad-muted" />
-            <Hyperlink fx:id="lnkEntrar" onAction="#irLogin" styleClass="cad-link" text="Entrar" />
-         </HBox>
-      </VBox>
-
       <!-- COLUNA ESQUERDA: BRANDING & LOGO -->
       <VBox alignment="CENTER" spacing="10.0" HBox.hgrow="ALWAYS">
          <Region VBox.vgrow="ALWAYS" />
+         <ImageView fitHeight="107.0" fitWidth="173.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+               <Image url="@gtavi.png" />
+            </image>
+            <effect>
+               <DropShadow />
+            </effect>
+         </ImageView>
+
+         <!-- LOGO: coloque o arquivo logo.png na mesma pasta do FXML e remova os marcadores de comentário
+         <ImageView fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+               <Image url="@logo.png" />
+            </image>
+         </ImageView>
+         -->
 
          <!-- Nome NGameCritics em duas cores -->
          <HBox alignment="CENTER" spacing="0.0">
             <Label styleClass="cad-brand-white" text="NGame" />
-            <Label styleClass="cad-brand-purple" />
             <Label styleClass="cad-brand-purple" text="Critics" />
          </HBox>
 
@@ -122,12 +59,126 @@
 
          <Label maxWidth="290.0" styleClass="cad-left-sub" textAlignment="CENTER" wrapText="true" />
 
+         <!-- Linha de destaque roxa -->
+         <Region maxHeight="2.0" maxWidth="90.0" minHeight="2.0" prefHeight="2.0" prefWidth="90.0" style="-fx-background-color: linear-gradient(to right, rgba(139,92,246,0), #8b5cf6, rgba(139,92,246,0));">
+            <VBox.margin>
+               <Insets top="12.0" />
+            </VBox.margin>
+         </Region>
+
          <Region VBox.vgrow="ALWAYS" />
+
+         <!-- Linha do rodapé -->
+         <Region maxHeight="1.5" maxWidth="420.0" minHeight="1.5" prefHeight="1.5" style="-fx-background-color: linear-gradient(to right, rgba(139,92,246,0), #8b5cf6, rgba(139,92,246,0));" />
 
          <!-- Rodapé Games • Reviews • Community -->
          <HBox alignment="CENTER" spacing="10.0">
-            <Label styleClass="cad-tag-icon" text="🎮" />
+            <VBox.margin>
+               <Insets bottom="6.0" top="6.0" />
+            </VBox.margin>
+            <Group>
+               <SVGPath content="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" fill="#8b5cf6" scaleX="0.95" scaleY="0.95" />
+            </Group>
             <Label styleClass="cad-tag-text" text="https://github.com/niels2dev" />
+         </HBox>
+      </VBox>
+
+      <!-- COLUNA DIREITA: CARD TRANSLÚCIDO DO FORMULÁRIO -->
+      <VBox alignment="CENTER_LEFT" maxWidth="520.0" minWidth="520.0" prefWidth="520.0" spacing="8.0" styleClass="cad-card">
+         <padding>
+            <Insets bottom="28.0" left="42.0" right="42.0" top="28.0" />
+         </padding>
+
+         <!-- Cabeçalho do Card -->
+         <HBox alignment="CENTER_LEFT" spacing="16.0">
+            <VBox.margin>
+               <Insets bottom="8.0" />
+            </VBox.margin>
+            <Group />
+            <VBox alignment="CENTER_LEFT" spacing="2.0">
+               <Label alignment="CENTER" prefHeight="26.0" prefWidth="425.0" styleClass="cad-h1" text="Cadastro">
+                  <VBox.margin>
+                     <Insets bottom="10.0" />
+                  </VBox.margin></Label>
+               <Label alignment="CENTER" prefHeight="15.0" prefWidth="419.0" styleClass="cad-subtitle" text="Preencha os dados abaixo para criar sua conta." />
+            </VBox>
+         </HBox>
+
+         <!-- Nome Completo -->
+         <Label graphicTextGap="9.0" styleClass="cad-label" text="Nome completo">
+            <graphic>
+               <Group />
+            </graphic>
+         </Label>
+         <TextField fx:id="txtNomeCompleto" styleClass="cad-input" />
+
+         <!-- Nick -->
+         <Label graphicTextGap="9.0" styleClass="cad-label" text="Nick">
+            <VBox.margin>
+               <Insets top="2.0" />
+            </VBox.margin>
+            <graphic>
+               <Group />
+            </graphic>
+         </Label>
+         <TextField fx:id="txtNick" styleClass="cad-input" />
+
+         <!-- E-mail -->
+         <Label graphicTextGap="9.0" styleClass="cad-label" text="E-mail">
+            <VBox.margin>
+               <Insets top="2.0" />
+            </VBox.margin>
+         </Label>
+         <TextField fx:id="txtEmail" styleClass="cad-input" />
+
+         <!-- Senha -->
+         <Label graphicTextGap="9.0" styleClass="cad-label" text="Senha">
+            <VBox.margin>
+               <Insets top="2.0" />
+            </VBox.margin>
+            <graphic>
+               <Group />
+            </graphic>
+         </Label>
+         <PasswordField fx:id="txtSenha" styleClass="cad-input" />
+         <HBox alignment="CENTER_LEFT" spacing="14.0">
+            <Button fx:id="btnEscolherFoto" alignment="CENTER" graphicTextGap="9.0" onAction="#escolherFoto" prefHeight="36.0" prefWidth="442.0" styleClass="cad-btn-upload" text="Escolher imagem">
+               <graphic>
+                  <Group>
+                     <SVGPath content="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" fill="#a78bfa" scaleX="0.95" scaleY="0.95" />
+                  </Group>
+               </graphic>
+            </Button>
+            <Label fx:id="lblArquivo" styleClass="cad-muted" />
+         </HBox>
+
+         <!-- Mensagem de Erro (Preservada) -->
+         <Label fx:id="lblErro" managed="false" styleClass="cad-error" visible="false" />
+
+         <!-- Botão Criar Conta -->
+         <Button fx:id="btnCriarConta" defaultButton="true" graphicTextGap="10.0" maxWidth="Infinity" onAction="#criarConta" styleClass="cad-btn-primary" text="Criar Conta">
+            <VBox.margin>
+               <Insets top="8.0" />
+            </VBox.margin>
+            <graphic>
+               <Group>
+                  <SVGPath content="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="#ffffff" scaleX="0.85" scaleY="0.85" />
+               </Group>
+            </graphic>
+         </Button>
+
+         <!-- Divisor "ou" -->
+         <HBox alignment="CENTER" spacing="12.0">
+            <VBox.margin>
+               <Insets top="4.0" />
+            </VBox.margin>
+            <Separator styleClass="cad-separator" HBox.hgrow="ALWAYS" />
+            <Separator styleClass="cad-separator" HBox.hgrow="ALWAYS" />
+         </HBox>
+
+         <!-- Link Voltar para Login -->
+         <HBox alignment="CENTER" spacing="4.0">
+            <Hyperlink fx:id="lnkEntrar" onAction="#irLogin" styleClass="cad-link" text="Entrar" />
          </HBox>
       </VBox>
    </HBox>

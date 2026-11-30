@@ -1,6 +1,5 @@
 package app.modelo;
 
-/** Tabela GENERO. */
 public class Genero {
     private int id;
     private String nome;
@@ -13,5 +12,5 @@ public class Genero {
     public String getNome() { return nome; }
     public void setNome(String nome) { this.nome = nome; }
 
-    @Override public String toString() { return nome; }   // usado pelo ComboBox
+    @Override public String toString() { return nome; }
 }

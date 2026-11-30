@@ -2,14 +2,13 @@ package app.modelo;
 
 import java.time.LocalDateTime;
 
-/** Tabela COMENTARIO (comentário em uma review). */
 public class Comentario {
     private int id;
     private String texto;
     private LocalDateTime data;
     private int idUsuario;
     private int idReview;
-    private String nickAutor;     // só para exibição
+    private String nickAutor;
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }

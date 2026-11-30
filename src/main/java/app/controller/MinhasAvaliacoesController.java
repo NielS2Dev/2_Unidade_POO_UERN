@@ -21,7 +21,6 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.SQLException;
 
-/** Minhas avaliações: listar, alterar a nota e remover somente as do usuário logado. */
 public class MinhasAvaliacoesController extends TelaBase {
 
     @FXML private TableView<Avaliacao> tbAvaliacoes;
@@ -35,7 +34,6 @@ public class MinhasAvaliacoesController extends TelaBase {
     private void initialize() {
         if (!prepararTela()) return;
 
-        // Colunas do FXML: Jogo e Nota (escala 0-10)
         TableColumn<Avaliacao, String> colJogo = (TableColumn<Avaliacao, String>) tbAvaliacoes.getColumns().get(0);
         TableColumn<Avaliacao, String> colNota = (TableColumn<Avaliacao, String>) tbAvaliacoes.getColumns().get(1);
         colJogo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNomeJogo()));
