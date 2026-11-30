@@ -189,8 +189,8 @@ Em outras distribuições, troque o `apt` pelo gerenciador da sua (`dnf`, `pacma
 Veja o passo a passo acima na prática, com o sistema rodando:
 
 <p align="center">
-  <a href="COLOCAR_LINK_DO_VIDEO_EXECUTANDO_AQUI">
-    <img src="https://img.youtube.com/vi/COLOCAR_ID_DO_VIDEO_AQUI/maxresdefault.jpg" alt="Assistir ao programa executando" width="640">
+  <a href="https://youtu.be/yfhIvN_zrb8">
+    <img src="https://img.youtube.com/vi/yfhIvN_zrb8/maxresdefault.jpg" alt="Assistir ao programa executando" width="640">
   </a>
   <br>
   ▶️ <b>Clique na imagem para ver o programa executando</b>
