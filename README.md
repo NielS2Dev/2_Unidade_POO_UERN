@@ -1,4 +1,4 @@
-# NGameCritics
+<img width="1671" height="969" alt="image" src="https://github.com/user-attachments/assets/0ea4dce9-c95d-4df2-870a-4dd267835c26" /># NGameCritics
 
 <p align="center">
   <a href="https://youtu.be/tYEIHUvww9M"><img src="https://img.shields.io/badge/%E2%96%B6%20Assistir%20o%20v%C3%ADdeo-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Assistir o vídeo no YouTube"></a>
@@ -31,7 +31,7 @@ Interface em **JavaFX (FXML + CSS)**, back-end em **Java puro** com **JDBC** e b
 ![Cadastro](https://i.ibb.co/bjcSVHjg/Captura-de-tela-de-2026-11-30-13-11-12.png)
 
 ### Catálogo de jogos (busca e filtros)
-![Catálogo](https://ibb.co/nqW2QzQh)
+![Catálogo](https://i.ibb.co/gbn1tzts/Captura-de-tela-de-2026-11-30-13-11-22.png)
 
 ## O que o sistema faz
 
