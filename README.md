@@ -24,26 +24,14 @@ Interface em **JavaFX (FXML + CSS)**, back-end em **Java puro** com **JDBC** e b
 
 ## Telas do sistema
 
-### Tela inicial (splash)
-![Tela inicial](docs/prints/01-splash.png)
-
 ### Login
-![Login](docs/prints/02-login.png)
+![Login]([docs/prints/02-login.png](https://i.ibb.co/KzLkJF8T/Captura-de-tela-de-2026-11-30-13-11-05.png))
 
 ### Cadastro de usuário
 ![Cadastro](docs/prints/03-cadastro.png)
 
 ### Catálogo de jogos (busca e filtros)
 ![Catálogo](docs/prints/04-catalogo.png)
-
-### Detalhes do jogo (avaliação, reviews e comentários)
-![Detalhes do jogo](docs/prints/05-detalhe-jogo.png)
-
-### Minhas reviews (CRUD)
-![Minhas reviews](docs/prints/06-minhas-reviews.png)
-
-### Cadastro de jogo (ADMIN)
-![Cadastrar jogo](docs/prints/07-cadastrar-jogo.png)
 
 ## O que o sistema faz
 
@@ -195,6 +183,18 @@ Em outras distribuições, troque o `apt` pelo gerenciador da sua (`dnf`, `pacma
    mvn javafx:run
    ```
    Rode sempre da raiz, porque a pasta `capas/` é lida a partir do diretório atual. Na primeira vez o Maven baixa as dependências, então pode demorar um pouco.
+
+### Vídeo do programa executando
+
+Veja o passo a passo acima na prática, com o sistema rodando:
+
+<p align="center">
+  <a href="COLOCAR_LINK_DO_VIDEO_EXECUTANDO_AQUI">
+    <img src="https://img.youtube.com/vi/COLOCAR_ID_DO_VIDEO_AQUI/maxresdefault.jpg" alt="Assistir ao programa executando" width="640">
+  </a>
+  <br>
+  ▶️ <b>Clique na imagem para ver o programa executando</b>
+</p>
 
 ### Problemas comuns
 
