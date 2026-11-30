@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="720" maxWidth="1280" minHeight="720" minWidth="1280" prefHeight="720" prefWidth="1280" styleClass="app-root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.controller.CadastrarJogoController">
+<BorderPane maxHeight="720" maxWidth="1280" minHeight="720" minWidth="1280" prefHeight="720" prefWidth="1280" styleClass="app-root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.controller.CadastrarJogoController">
   <left>
     <VBox alignment="TOP_CENTER" prefWidth="240" spacing="8" styleClass="sidebar">
       <padding><Insets bottom="24" left="16" right="16" top="24" /></padding>
@@ -24,10 +24,16 @@
       <Button fx:id="btnCatalogo" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irCatalogo" styleClass="nav-btn" text="🎮  Catálogo" />
       <Button fx:id="btnReviews" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irMinhasReviews" styleClass="nav-btn" text="📝  Minhas reviews" />
       <Button fx:id="btnAvaliacoes" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irMinhasAvaliacoes" styleClass="nav-btn" text="★  Minhas avaliações" />
-      <Button fx:id="btnCadastrar" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irCadastrarJogo" styleClass="nav-btn nav-btn-active" text="➕  Cadastrar jogo" />
+      <Button fx:id="btnCadastrar" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irCadastrarJogo" styleClass="nav-btn nav-btn-active" text="➕  Cadastrar jogo">
+            <padding>
+               <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+            </padding></Button>
       <Button fx:id="btnUsuarios" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irUsuarios" styleClass="nav-btn" text="👥  Usuários" />
       <Region VBox.vgrow="ALWAYS" />
-      <Button fx:id="btnSair" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#sair" styleClass="nav-btn nav-btn-exit" text="🚪  Sair" />
+      <Button fx:id="btnSair" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#sair" styleClass="nav-btn nav-btn-exit" text="🚪  Sair">
+            <padding>
+               <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+            </padding></Button>
     </VBox>
   </left>
   <center>
@@ -54,15 +60,15 @@
             <padding><Insets bottom="24" left="28" right="28" top="24" /></padding>
             <VBox spacing="8" HBox.hgrow="ALWAYS">
               <Label styleClass="field-label" text="Nome do Jogo Completo" />
-              <TextField fx:id="txtNome" promptText="Ex: Grand Theft Auto VI" />
+              <TextField fx:id="txtNome" />
               <Label styleClass="field-label" text="Preço em Reais (R$)" />
-              <TextField fx:id="txtPreco" promptText="0,00" />
+              <TextField fx:id="txtPreco" />
               <Label styleClass="field-label" text="Sinopse do Jogo" />
-              <TextArea fx:id="txtResumo" prefHeight="150" promptText="Escreva um resumo sobre o jogo..." wrapText="true" />
+              <TextArea fx:id="txtResumo" prefHeight="150" wrapText="true" />
               <Label styleClass="field-label" text="Capa" />
               <HBox alignment="CENTER_LEFT" spacing="12">
                 <Button fx:id="btnEscolherCapa" onAction="#escolherCapa" styleClass="btn-outline" text="🖼  Escolher imagem" />
-                <Label fx:id="lblCapa" styleClass="muted" text="nenhum arquivo" />
+                <Label fx:id="lblCapa" styleClass="muted" text="arquivo" />
               </HBox>
             </VBox>
             <VBox prefWidth="380" spacing="10">

@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="720" maxWidth="1280" minHeight="720" minWidth="1280" prefHeight="720" prefWidth="1280" styleClass="app-root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.controller.DetalheJogoController">
+<BorderPane maxHeight="720" maxWidth="1280" minHeight="720" minWidth="1280" prefHeight="720" prefWidth="1280" styleClass="app-root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.controller.DetalheJogoController">
   <left>
     <VBox prefWidth="240" spacing="8" styleClass="sidebar">
       <padding><Insets bottom="24" left="16" right="16" top="24" /></padding>
@@ -22,13 +22,19 @@
         <Label styleClass="brand-white" text="NGame" />
         <Label styleClass="brand-purple" text="Critics" />
       </HBox>
-      <Button fx:id="btnCatalogo" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irCatalogo" styleClass="nav-btn nav-btn-active" text="🎮  Catálogo" />
+      <Button fx:id="btnCatalogo" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irCatalogo" styleClass="nav-btn nav-btn-active" text="🎮  Catálogo">
+            <padding>
+               <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+            </padding></Button>
       <Button fx:id="btnReviews" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irMinhasReviews" styleClass="nav-btn" text="📝  Minhas reviews" />
       <Button fx:id="btnAvaliacoes" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irMinhasAvaliacoes" styleClass="nav-btn" text="★  Minhas avaliações" />
       <Button fx:id="btnCadastrar" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irCadastrarJogo" styleClass="nav-btn" text="➕  Cadastrar jogo" />
       <Button fx:id="btnUsuarios" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irUsuarios" styleClass="nav-btn" text="👥  Usuários" />
       <Region VBox.vgrow="ALWAYS" />
-      <Button fx:id="btnSair" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#sair" styleClass="nav-btn nav-btn-exit" text="🚪  Sair" />
+      <Button fx:id="btnSair" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#sair" styleClass="nav-btn nav-btn-exit" text="🚪  Sair">
+            <padding>
+               <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+            </padding></Button>
     </VBox>
   </left>
   <center>
@@ -81,7 +87,7 @@
               <VBox spacing="8" styleClass="panel">
                 <padding><Insets bottom="16" left="20" right="20" top="16" /></padding>
                 <Label styleClass="section-title" text="Escrever review" />
-                <TextField fx:id="txtTituloReview" promptText="Título da review" />
+                <TextField fx:id="txtTituloReview" promptText="Título" />
                 <TextArea fx:id="txtTextoReview" prefHeight="90" promptText="Escreva sua review..." wrapText="true" />
                 <HBox alignment="CENTER_RIGHT">
                   <Button fx:id="btnPublicarReview" onAction="#publicarReview" styleClass="btn-primary" text="Publicar review" />

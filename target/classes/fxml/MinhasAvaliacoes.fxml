@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="720" maxWidth="1280" minHeight="720" minWidth="1280" prefHeight="720" prefWidth="1280" styleClass="app-root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.controller.MinhasAvaliacoesController">
+<BorderPane maxHeight="720" maxWidth="1280" minHeight="720" minWidth="1280" prefHeight="720" prefWidth="1280" styleClass="app-root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.controller.MinhasAvaliacoesController">
   <left>
     <VBox prefWidth="240" spacing="8" styleClass="sidebar">
       <padding><Insets bottom="24" left="16" right="16" top="24" /></padding>
@@ -22,11 +22,17 @@
       </HBox>
       <Button fx:id="btnCatalogo" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irCatalogo" styleClass="nav-btn" text="🎮  Catálogo" />
       <Button fx:id="btnReviews" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irMinhasReviews" styleClass="nav-btn" text="📝  Minhas reviews" />
-      <Button fx:id="btnAvaliacoes" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irMinhasAvaliacoes" styleClass="nav-btn nav-btn-active" text="★  Minhas avaliações" />
+      <Button fx:id="btnAvaliacoes" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irMinhasAvaliacoes" styleClass="nav-btn nav-btn-active" text="★  Minhas avaliações">
+            <padding>
+               <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+            </padding></Button>
       <Button fx:id="btnCadastrar" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irCadastrarJogo" styleClass="nav-btn" text="➕  Cadastrar jogo" />
       <Button fx:id="btnUsuarios" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irUsuarios" styleClass="nav-btn" text="👥  Usuários" />
       <Region VBox.vgrow="ALWAYS" />
-      <Button fx:id="btnSair" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#sair" styleClass="nav-btn nav-btn-exit" text="🚪  Sair" />
+      <Button fx:id="btnSair" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#sair" styleClass="nav-btn nav-btn-exit" text="🚪  Sair">
+            <padding>
+               <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+            </padding></Button>
     </VBox>
   </left>
   <center>

@@ -840,3 +840,68 @@
     -fx-background-color: transparent;
     -fx-padding: 0;
 }
+
+/* ================= CARD DE DISCIPLINAS - LOGIN ================= */
+/* Regras novas e isoladas: não alteram as telas de cadastro ou internas. */
+.login-root .login-disciplines-card {
+    -fx-background-color: rgba(17, 18, 28, 0.78);
+    -fx-border-color: rgba(255, 255, 255, 0.14);
+    -fx-border-width: 1px;
+    -fx-border-radius: 16px;
+    -fx-background-radius: 16px;
+    -fx-padding: 18px 22px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 22, 0.16, 0, 7);
+}
+
+.login-root .login-disciplines-header {
+    -fx-padding: 0 0 5px 0;
+}
+
+.login-root .login-disciplines-main-icon {
+    -fx-text-fill: #ff6b4a;
+    -fx-font-size: 27px;
+    -fx-min-width: 42px;
+    -fx-pref-width: 42px;
+}
+
+.login-root .login-disciplines-separator {
+    -fx-background-color: rgba(255, 255, 255, 0.55);
+    -fx-min-height: 28px;
+    -fx-pref-height: 28px;
+    -fx-max-height: 28px;
+}
+
+.login-root .login-disciplines-heading {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.login-root .login-discipline-row {
+    -fx-padding: 7px 0;
+}
+
+.login-root .login-disciplines-card .login-feature-icon {
+    -fx-background-color: rgba(255, 107, 74, 0.16);
+    -fx-text-fill: #ff7659;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-min-width: 58px;
+    -fx-pref-width: 58px;
+    -fx-max-width: 58px;
+    -fx-min-height: 52px;
+    -fx-pref-height: 52px;
+    -fx-max-height: 52px;
+    -fx-background-radius: 12px;
+}
+
+.login-root .login-discipline-name {
+    -fx-text-fill: #f9fafb;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.login-root .login-discipline-professor {
+    -fx-text-fill: #aeb4c2;
+    -fx-font-size: 12.5px;
+}

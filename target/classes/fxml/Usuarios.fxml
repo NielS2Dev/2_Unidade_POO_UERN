@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="720" maxWidth="1280" minHeight="720" minWidth="1280" prefHeight="720" prefWidth="1280" styleClass="app-root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.controller.UsuariosController">
+<BorderPane maxHeight="720" maxWidth="1280" minHeight="720" minWidth="1280" prefHeight="720" prefWidth="1280" styleClass="app-root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.controller.UsuariosController">
   <left>
     <VBox prefWidth="240" spacing="8" styleClass="sidebar">
       <padding><Insets bottom="24" left="16" right="16" top="24" /></padding>
@@ -25,9 +25,15 @@
       <Button fx:id="btnReviews" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irMinhasReviews" styleClass="nav-btn" text="📝  Minhas reviews" />
       <Button fx:id="btnAvaliacoes" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irMinhasAvaliacoes" styleClass="nav-btn" text="★  Minhas avaliações" />
       <Button fx:id="btnCadastrar" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irCadastrarJogo" styleClass="nav-btn" text="➕  Cadastrar jogo" />
-      <Button fx:id="btnUsuarios" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irUsuarios" styleClass="nav-btn nav-btn-active" text="👥  Usuários" />
+      <Button fx:id="btnUsuarios" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#irUsuarios" styleClass="nav-btn nav-btn-active" text="👥  Usuários">
+            <padding>
+               <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+            </padding></Button>
       <Region VBox.vgrow="ALWAYS" />
-      <Button fx:id="btnSair" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#sair" styleClass="nav-btn nav-btn-exit" text="🚪  Sair" />
+      <Button fx:id="btnSair" alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#sair" styleClass="nav-btn nav-btn-exit" text="🚪  Sair">
+            <padding>
+               <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+            </padding></Button>
     </VBox>
   </left>
   <center>
@@ -54,7 +60,7 @@
             <Region HBox.hgrow="ALWAYS" />
             <Label fx:id="lblTotalUsuarios" styleClass="btn-soft" text="0 usuários" />
           </HBox>
-          <TextField fx:id="txtBusca" promptText="🔍  Filtrar por nome completo, nick ou e-mail..." />
+          <TextField fx:id="txtBusca" />
           <TableView fx:id="tbUsuarios" VBox.vgrow="ALWAYS">
             <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
             <columns>
@@ -69,7 +75,7 @@
             <padding><Insets bottom="14" left="20" right="20" top="14" /></padding>
             <VBox spacing="2">
               <Label styleClass="muted" text="Usuário selecionado" />
-              <Label fx:id="lblDetalheNome" styleClass="field-label" text="Clique em um usuário na tabela acima para ver os detalhes" />
+              <Label fx:id="lblDetalheNome" styleClass="field-label" text="Clique em um usuário." />
             </VBox>
             <Region HBox.hgrow="ALWAYS" />
             <VBox alignment="CENTER_RIGHT" spacing="2">
