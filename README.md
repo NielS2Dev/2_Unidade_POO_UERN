@@ -28,10 +28,10 @@ Interface em **JavaFX (FXML + CSS)**, back-end em **Java puro** com **JDBC** e b
 ![Login](https://i.ibb.co/KzLkJF8T/Captura-de-tela-de-2026-11-30-13-11-05.png)
 
 ### Cadastro de usuário
-![Cadastro](docs/prints/03-cadastro.png)
+![Cadastro](https://i.ibb.co/bjcSVHjg/Captura-de-tela-de-2026-11-30-13-11-12.png)
 
 ### Catálogo de jogos (busca e filtros)
-![Catálogo](docs/prints/04-catalogo.png)
+![Catálogo](https://ibb.co/nqW2QzQh)
 
 ## O que o sistema faz
 
