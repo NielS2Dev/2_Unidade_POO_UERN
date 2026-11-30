@@ -186,12 +186,14 @@ Em outras distribuições, troque o `apt` pelo gerenciador da sua (`dnf`, `pacma
 
 Veja o passo a passo acima na prática, com o sistema rodando:
 
+
+
 <p align="center">
   <a href="https://youtu.be/yfhIvN_zrb8">
-    <img src="https://img.youtube.com/vi/yfhIvN_zrb8/hqdefault.jpg" alt="Como executar o projeto no Linux" width="640">
+    <img src="https://img.youtube.com/vi/tYEIHUvww9M/hqdefault.jpg" alt="Como executar o projeto" width="640">
   </a>
   <br>
-  ▶️ <b>Clique na imagem para ver como executar o projeto no Linux</b>
+  ▶️ <b>Clique na imagem para ver como executar o projeto</b>
 </p>
 
 ](https://youtu.be/yfhIvN_zrb8)
