@@ -25,7 +25,7 @@ Interface em **JavaFX (FXML + CSS)**, back-end em **Java puro** com **JDBC** e b
 ## Telas do sistema
 
 ### Login
-![Login]([docs/prints/02-login.png](https://i.ibb.co/KzLkJF8T/Captura-de-tela-de-2026-11-30-13-11-05.png))
+![Login](https://i.ibb.co/KzLkJF8T/Captura-de-tela-de-2026-11-30-13-11-05.png)
 
 ### Cadastro de usuário
 ![Cadastro](docs/prints/03-cadastro.png)
