@@ -1,5 +1,3 @@
-<img width="1671" height="969" alt="image" src="https://github.com/user-attachments/assets/0ea4dce9-c95d-4df2-870a-4dd267835c26" /># NGameCritics
-
 <p align="center">
   <a href="https://youtu.be/tYEIHUvww9M"><img src="https://img.shields.io/badge/%E2%96%B6%20Assistir%20o%20v%C3%ADdeo-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Assistir o vídeo no YouTube"></a>
   <a href="#instalação-das-ferramentas"><img src="https://img.shields.io/badge/%E2%AC%87%20Baixar%20o%20necess%C3%A1rio-Instala%C3%A7%C3%A3o-2E7D32?style=for-the-badge" alt="Ir para a instalação das ferramentas"></a>
